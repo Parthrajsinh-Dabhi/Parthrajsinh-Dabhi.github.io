@@ -1396,6 +1396,190 @@
                 padding: 0.5rem 0.75rem;
             }
         }
+        /* ── FEATURED PROJECT CARDS ── */
+.featured-project {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.featured-project:hover {
+    border-color: rgba(0, 217, 255, 0.3);
+    box-shadow: 0 0 40px rgba(0, 217, 255, 0.08);
+}
+.featured-project.reverse {
+    direction: rtl;
+}
+.featured-project.reverse .featured-body {
+    direction: ltr;
+}
+.featured-img {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    direction: ltr;
+}
+.featured-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+}
+.featured-project:hover .featured-img img {
+    transform: scale(1.04);
+}
+.featured-img-placeholder {
+    width: 100%; height: 100%; min-height: 300px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+}
+.placeholder-ml {
+    background: linear-gradient(135deg, #050f1a, #001829, #002a3a);
+}
+.placeholder-bi {
+    background: linear-gradient(135deg, #1a0d00, #291500, #1a1000);
+}
+.featured-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg,
+        rgba(0,217,255,0.04) 0%,
+        transparent 60%);
+    pointer-events: none;
+}
+.featured-body {
+    padding: 2.25rem;
+    display: flex; flex-direction: column;
+    justify-content: center;
+}
+.featured-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 99px;
+    font-size: 0.72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    width: fit-content;
+}
+.badge-ml {
+    background: rgba(0, 217, 255, 0.1);
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    color: var(--color-accent-cyan);
+}
+.badge-bi {
+    background: rgba(255, 183, 3, 0.1);
+    border: 1px solid rgba(255, 183, 3, 0.35);
+    color: #FFB703;
+}
+.featured-body h3 {
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+}
+.featured-body p {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+}
+.metric-row {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+.metric-chip {
+    padding: 0.35rem 0.85rem;
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--color-text-primary);
+}
+.metric-chip .k {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+    margin-right: 0.2rem;
+}
+.featured-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.featured-tag {
+    padding: 0.3rem 0.75rem;
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+}
+.featured-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.feat-btn {
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius-lg);
+    font-size: 0.875rem; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    transition: all var(--transition-base);
+    cursor: pointer;
+}
+.feat-btn-primary {
+    background: linear-gradient(135deg,
+        var(--color-accent-cyan), var(--color-accent-blue));
+    color: var(--color-bg-primary);
+    box-shadow: 0 0 16px rgba(0, 217, 255, 0.2);
+}
+.feat-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px rgba(0, 217, 255, 0.4);
+}
+.feat-btn-secondary {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+}
+.feat-btn-secondary:hover {
+    background: rgba(0, 217, 255, 0.06);
+    border-color: rgba(0, 217, 255, 0.3);
+    transform: translateY(-2px);
+}
+.projects-section-label {
+    font-size: 0.75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--color-accent-cyan);
+    margin-bottom: 0.5rem;
+}
+.other-projects-heading {
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border);
+}
+
+/* Responsive for featured cards */
+@media (max-width: 900px) {
+    .featured-project,
+    .featured-project.reverse {
+        grid-template-columns: 1fr;
+        direction: ltr;
+    }
+    .featured-img { min-height: 220px; }
+}
+.placeholder-bakery-cake {
+    background: linear-gradient(135deg, #1a0a0a, #2d1515, #1a0f08);
+}
+.placeholder-property {
+    background: linear-gradient(135deg, #0a1a14, #0d2d20, #081a14);
+}
+.placeholder-messaging {
+    background: linear-gradient(135deg, #0a0a1a, #12122d, #0a0a1f);
+}
+.placeholder-bakery {
+    background: linear-gradient(135deg, #1a0d00, #2d1a00, #1a1000);
+}
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1483,7 +1667,7 @@
                         I have worked on production-oriented systems involving REST APIs, dashboards, and real-time features, focusing on writing clean, scalable code and contributing effectively in collaborative development environments.
                     </p>
                     <p>
-                        I'm particularly interested in developing systems that combine software, data, and business impact, with a growing focus on AI-assisted solutions and automation. I'm currently seeking full-time opportunities starting March 2026.
+                        I'm particularly interested in developing systems that combine software, data, and business impact, with a growing focus on AI-assisted solutions and automation. 
                     </p>
                 </div>
                 <div class="about-focus">
@@ -1513,146 +1697,234 @@
 
     <!-- Projects Section -->
     <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
+    <div class="container">
+        <div class="projects-section-label">Featured Work</div>
+        <h2 class="section-title">Projects</h2>
 
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">German Energy Forecast</h3>
-                        <a href="https://github.com/Parthrajsinh-Dabhi/German-Energy-Forecast/blob/main/Notebooks/analysis.ipynb" class="project-link" title="View on GitHub">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M7 17L17 7M7 7h10v10"></path>
-                            </svg>
-                        </a>
-                    </div>
-                    <p class="project-description">
-                        Built an end-to-end electricity price forecasting system using real German energy market data, incorporating time-series feature engineering (lag variables, rolling averages) and machine learning models (Linear Regression, Random Forest). Improved model performance from R² ≈ 0.78 to R² ≈ 0.94 and reduced MAE to ~6.6 €/MWh.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Pandas</span>
-                        <span class="tech-tag">Matplotlib</span>
-                        <span class="tech-tag">Scikit-learn</span>
-                    </div>
+        <!-- FEATURED: ML Forecasting Model -->
+        <div class="featured-project">
+            <div class="featured-img">
+                <!--
+                    Once you add screenshots to your repo, replace the
+                    placeholder div below with:
+                    <img src="Dashboard/screenshots/page3_forecast_performance.png"
+                         alt="German Energy Forecast Model Performance">
+                -->
+                <div class="featured-img-placeholder placeholder-ml">⚡</div>
+                <div class="featured-img-overlay"></div>
+            </div>
+            <div class="featured-body">
+                <div class="featured-badge badge-ml">⚡ ML · Time-Series · Python</div>
+                <h3>German Energy Price Forecasting</h3>
+                <p>
+                    End-to-end forecasting system on 10,182 hours of real SMARD data.
+                    Leakage-free feature engineering, walk-forward validation, and
+                    XGBoost with SHAP explainability — beats the naive price-lag
+                    baseline that already achieves R² of 0.887.
+                </p>
+                <div class="metric-row">
+                    <div class="metric-chip"><span class="k">MAE</span>5.89 €/MWh</div>
+                    <div class="metric-chip"><span class="k">R²</span>0.9179</div>
+                    <div class="metric-chip"><span class="k">WMAPE</span>6.1%</div>
+                    <div class="metric-chip"><span class="k">Data</span>10,182 hrs</div>
                 </div>
-                <!-- Project 1 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Bakery Management System</h3>
-                        <a href="https://github.com/Parthrajsinh-Dabhi/Bakery_Main" class="project-link" title="View on GitHub">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M7 17L17 7M7 7h10v10"></path>
-                            </svg>
-                        </a>
-                    </div>
-                    <p class="project-description">
-                        Built a full-stack system to manage products, orders, and administrative workflows for a bakery business. Designed and implemented REST APIs and interactive dashboards to streamline operations and improve order tracking across modules.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">MongoDB</span>
-                        <span class="tech-tag">REST APIs</span>
-                    </div>
+                <div class="featured-tags">
+                    <span class="featured-tag">Python</span>
+                    <span class="featured-tag">XGBoost</span>
+                    <span class="featured-tag">SHAP</span>
+                    <span class="featured-tag">Scikit-learn</span>
+                    <span class="featured-tag">Pandas</span>
+                    <span class="featured-tag">TimeSeriesSplit</span>
                 </div>
-
-                <!-- Project 2 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Property Search Platform (Shreeji_Main)</h3>
-                        <a href="https://github.com/Parthrajsinh-Dabhi/Shreeji_Main" class="project-link" title="View on GitHub">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M7 17L17 7M7 7h10v10"></path>
-                            </svg>
-                        </a>
-                    </div>
-                    <p class="project-description">
-                        Developed a real estate platform enabling property search, quotation generation, and enquiry management. Focused on building a smooth user experience with efficient API integration for handling dynamic property data.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">TypeScript</span>
-                        <span class="tech-tag">MySQL</span>
-                        <span class="tech-tag">API Integration</span>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Messaging & Order Coordination (Buyer_Talk_Main)</h3>
-                        <a href="https://github.com/Parthrajsinh-Dabhi/Buyer_Talk_Main" class="project-link" title="View on GitHub">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M7 17L17 7M7 7h10v10"></path>
-                            </svg>
-                        </a>
-                    </div>
-                    <p class="project-description">
-                        Implemented real-time messaging and order coordination features to support buyer-seller communication. Built event-driven workflows using WebSockets to ensure instant updates and reliable order tracking.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">WebSockets</span>
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">Real-time Updates</span>
-                    </div>
+                <div class="featured-links">
+                    <a href="https://github.com/Parthrajsinh-Dabhi/German-Energy-Forecast/blob/main/Notebooks/analysis.ipynb"
+                       class="feat-btn feat-btn-primary" target="_blank">
+                        View Notebook →
+                    </a>
+                    <a href="https://github.com/Parthrajsinh-Dabhi/German-Energy-Forecast"
+                       class="feat-btn feat-btn-secondary" target="_blank">
+                        Full Repo
+                    </a>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Skills & Expertise</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Languages</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">JavaScript</span>
-                        <span class="skill-item">Python</span>
-                        <span class="skill-item">TypeScript</span>
-                        <span class="skill-item">Java</span>
-                        <span class="skill-item">SQL</span>
-                    </div>
+        <!-- FEATURED: Power BI Dashboard -->
+        <div class="featured-project reverse">
+            <div class="featured-img">
+                <!--
+                    Replace placeholder with:
+                    <img src="Dashboard/screenshots/page4_spike_detection.png"
+                         alt="Energy Analytics Power BI Dashboard">
+                -->
+                <div class="featured-img-placeholder placeholder-bi">📊</div>
+                <div class="featured-img-overlay"></div>
+            </div>
+            <div class="featured-body">
+                <div class="featured-badge badge-bi">📊 Power BI · DAX · Business Intelligence</div>
+                <h3>Energy Market Analytics Dashboard</h3>
+                <p>
+                    5-page interactive Power BI dashboard translating XGBoost
+                    forecasts into operational decisions. Spike detection identified
+                    244 price events concentrated in the 17–21h window. WMAPE
+                    computed using weighted metrics to handle Germany's 573
+                    negative-price hours in 2025.
+                </p>
+                <div class="metric-row">
+                    <div class="metric-chip"><span class="k">Spikes</span>244 detected</div>
+                    <div class="metric-chip"><span class="k">sMAPE</span>9.9%</div>
+                    <div class="metric-chip"><span class="k">Pages</span>5</div>
+                    <div class="metric-chip"><span class="k">Period</span>Jan 25–Feb 26</div>
                 </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Frontend Development</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">React</span>
-                        <span class="skill-item">Angular</span>
-                        <span class="skill-item">HTML</span>
-                        <span class="skill-item">CSS</span>
-                        <span class="skill-item">Responsive UI</span>
-                        <span class="skill-item">Component Design</span>
-                    </div>
+                <div class="featured-tags">
+                    <span class="featured-tag">Power BI</span>
+                    <span class="featured-tag">DAX</span>
+                    <span class="featured-tag">SMARD Data</span>
+                    <span class="featured-tag">Risk Analytics</span>
+                    <span class="featured-tag">Trading Signals</span>
                 </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Backend & APIs</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">REST APIs</span>
-                        <span class="skill-item">Node.js</span>
-                        <span class="skill-item">MySQL</span>
-                        <span class="skill-item">MongoDB</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Tools & Practices</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Git</span>
-                        <span class="skill-item">CI/CD</span>
-                        <span class="skill-item">Agile/Scrum</span>
-                        <span class="skill-item">Manual Testing</span>
-                    </div>
+                <div class="featured-links">
+                    <!-- Replace YOUR_POWERBI_LINK once you publish -->
+                    <a href="https://github.com/Parthrajsinh-Dabhi/German-Energy-Forecast/tree/main/Dashboards"
+                       class="feat-btn feat-btn-primary" target="_blank">
+                        View Dashboard →
+                    </a>
+                    <a href="https://github.com/Parthrajsinh-Dabhi/German-Energy-Forecast"
+                       class="feat-btn feat-btn-secondary" target="_blank">
+                        GitHub
+                    </a>
                 </div>
             </div>
         </div>
-    </section>
 
+        <!-- OTHER PROJECTS -->
+        
+        <!-- OTHER PROJECTS -->
+<p class="other-projects-heading">Other Projects</p>
+
+<!-- Cake Bakery Website -->
+<div class="featured-project">
+    <div class="featured-img">
+        <div class="featured-img-placeholder placeholder-bakery-cake">🎂</div>
+        <div class="featured-img-overlay"></div>
+    </div>
+    <div class="featured-body">
+        <div class="featured-badge badge-fullstack">⚛️ React · Vite · E-Commerce</div>
+        <h3>Cake Bakery Website</h3>
+        <p>
+            Production-ready React e-commerce website for a bakery business.
+            Full shopping cart with real-time state updates, multi-page routing,
+            product detail pages, checkout flow, and course registration — deployed
+            on Vercel with zero-configuration CI/CD.
+        </p>
+        <div class="featured-tags">
+            <span class="featured-tag">React 19</span>
+            <span class="featured-tag">Vite</span>
+            <span class="featured-tag">React Router</span>
+            <span class="featured-tag">Bootstrap 5</span>
+            <span class="featured-tag">CSS3</span>
+            <span class="featured-tag">FontAwesome</span>
+        </div>
+        <div class="featured-links">
+            <a href="https://github.com/Parthrajsinh-Dabhi/Bakery_Main"
+               class="feat-btn feat-btn-primary" target="_blank">
+                View Code →
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Bakery Management System -->
+<div class="featured-project reverse">
+    <div class="featured-img">
+        <div class="featured-img-placeholder placeholder-bakery">🧁</div>
+        <div class="featured-img-overlay"></div>
+    </div>
+    <div class="featured-body">
+        <div class="featured-badge badge-fullstack">🛠 Full-Stack · REST APIs · Dashboards</div>
+        <h3>Bakery Management System</h3>
+        <p>
+            Full-stack business management system handling products, orders, and
+            admin workflows for a bakery operation. REST APIs connect an interactive
+            dashboard frontend to a MongoDB backend — supporting end-to-end
+            operational monitoring and order tracking across modules.
+        </p>
+        <div class="featured-tags">
+            <span class="featured-tag">React</span>
+            <span class="featured-tag">Node.js</span>
+            <span class="featured-tag">MongoDB</span>
+            <span class="featured-tag">REST APIs</span>
+        </div>
+        <div class="featured-links">
+            <a href="https://github.com/Parthrajsinh-Dabhi/Bakery_Main"
+               class="feat-btn feat-btn-primary" target="_blank">
+                View Code →
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Property Search Platform -->
+<div class="featured-project">
+    <div class="featured-img">
+        <div class="featured-img-placeholder placeholder-property">🏠</div>
+        <div class="featured-img-overlay"></div>
+    </div>
+    <div class="featured-body">
+        <div class="featured-badge badge-fullstack">🏗 React · TypeScript · MySQL</div>
+        <h3>Property Search Platform</h3>
+        <p>
+            Real estate platform supporting property search, dynamic quotation
+            generation, and enquiry management. TypeScript frontend with efficient
+            component architecture and smooth UX across listing and detail flows,
+            integrated with a MySQL backend via REST APIs.
+        </p>
+        <div class="featured-tags">
+            <span class="featured-tag">React</span>
+            <span class="featured-tag">TypeScript</span>
+            <span class="featured-tag">MySQL</span>
+            <span class="featured-tag">API Integration</span>
+        </div>
+        <div class="featured-links">
+            <a href="https://github.com/Parthrajsinh-Dabhi/Shreeji_Main"
+               class="feat-btn feat-btn-primary" target="_blank">
+                View Code →
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Messaging & Order Coordination -->
+<div class="featured-project reverse">
+    <div class="featured-img">
+        <div class="featured-img-placeholder placeholder-messaging">💬</div>
+        <div class="featured-img-overlay"></div>
+    </div>
+    <div class="featured-body">
+        <div class="featured-badge badge-fullstack">⚡ Real-Time · WebSockets · Node.js</div>
+        <h3>Messaging & Order Coordination</h3>
+        <p>
+            Real-time buyer-seller messaging and order coordination system built on
+            event-driven architecture. WebSocket connections deliver instant message
+            updates and live order status changes across buyer and seller interfaces,
+            with Node.js backend ensuring consistent state sync.
+        </p>
+        <div class="featured-tags">
+            <span class="featured-tag">React</span>
+            <span class="featured-tag">WebSockets</span>
+            <span class="featured-tag">Node.js</span>
+            <span class="featured-tag">Real-time</span>
+        </div>
+        <div class="featured-links">
+            <a href="https://github.com/Parthrajsinh-Dabhi/Buyer_Talk_Main"
+               class="feat-btn feat-btn-primary" target="_blank">
+                View Code →
+            </a>
+        </div>
+    </div>
+</div>
+    </div>
+</section>
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
