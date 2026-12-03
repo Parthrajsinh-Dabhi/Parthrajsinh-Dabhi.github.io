@@ -1,2113 +1,759 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Parthrajsinh Dabhi - Full-Stack Developer | React | TypeScript | REST APIs">
-    <meta name="keywords" content="portfolio, developer, full-stack, react, typescript, web development">
-    <meta name="author" content="Parthrajsinh Dabhi">
-    <meta name="theme-color" content="#0F1419">
-    <title>Parthrajsinh Dabhi | Full-Stack Developer Portfolio</title>
-    <style>
-        /* ============================================================================
-           DESIGN SYSTEM & COLOR PALETTE
-           ============================================================================
-           Theme: Dark, Modern, Professional
-           Primary Colors: Deep Navy (#0F1419), Cyan Accent (#00D9FF)
-           Secondary: Slate (#1E293B), Light Text (#E2E8F0)
-           Accent Gradient: Cyan to Purple
-           ========================================================================== */
-
-        :root {
-            /* Colors */
-            --color-bg-primary: #0F1419;
-            --color-bg-secondary: #1A202C;
-            --color-bg-tertiary: #2D3748;
-            --color-text-primary: #E2E8F0;
-            --color-text-secondary: #A0AEC0;
-            --color-accent-cyan: #00D9FF;
-            --color-accent-purple: #A855F7;
-            --color-accent-blue: #3B82F6;
-            --color-border: #2D3748;
-            
-            /* Typography */
-            --font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
-            --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
-            --font-mono: 'Courier New', 'Courier', monospace;
-            
-            /* Spacing */
-            --spacing-xs: 0.5rem;
-            --spacing-sm: 1rem;
-            --spacing-md: 1.5rem;
-            --spacing-lg: 2rem;
-            --spacing-xl: 3rem;
-            --spacing-2xl: 4rem;
-            --spacing-3xl: 6rem;
-            
-            /* Border Radius */
-            --radius-sm: 0.375rem;
-            --radius-md: 0.5rem;
-            --radius-lg: 0.75rem;
-            --radius-xl: 1rem;
-            --radius-2xl: 1.5rem;
-            
-            /* Transitions */
-            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        /* ============================================================================
-           RESET & BASE STYLES
-           ========================================================================== */
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--color-bg-primary);
-            color: var(--color-text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: color var(--transition-base);
-        }
-
-        button {
-            font-family: inherit;
-            cursor: pointer;
-            border: none;
-            background: none;
-        }
-
-        /* ============================================================================
-           TYPOGRAPHY
-           ========================================================================== */
-
-        h1, h2, h3, h4, h5, h6 {
-            font-family: var(--font-display);
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        h1 {
-            font-size: clamp(2rem, 5vw, 4rem);
-            letter-spacing: -0.02em;
-        }
-
-        h2 {
-            font-size: clamp(1.5rem, 4vw, 2.5rem);
-            letter-spacing: -0.01em;
-        }
-
-        h3 {
-            font-size: 1.5rem;
-        }
-
-        p {
-            font-size: 1rem;
-            color: var(--color-text-secondary);
-        }
-
-        /* ============================================================================
-           UTILITIES
-           ========================================================================== */
-
-        .container {
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* ============================================================================
-           NAVIGATION
-           ========================================================================== */
-
-        .navbar {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(15, 20, 25, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--color-border);
-            z-index: 1000;
-            transition: all var(--transition-base);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem var(--spacing-lg);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-        }
-
-        .nav-logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        .logo-link {
-            display: flex;
-            align-items: center;
-            gap: 0.25rem;
-            transition: all var(--transition-base);
-        }
-
-        .logo-link:hover {
-            color: var(--color-accent-cyan);
-        }
-
-        .logo-bracket {
-            color: var(--color-accent-cyan);
-        }
-
-        .logo-text {
-            background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .nav-link {
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--color-text-secondary);
-            position: relative;
-            transition: color var(--transition-base);
-            white-space: nowrap;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--color-accent-cyan), var(--color-accent-purple));
-            transition: width var(--transition-base);
-        }
-
-        .nav-link:hover {
-            color: var(--color-accent-cyan);
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            gap: 5px;
-            flex-shrink: 0;
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: 3px;
-            background: var(--color-text-primary);
-            border-radius: 2px;
-            transition: all var(--transition-base);
-        }
-
-        /* ============================================================================
-           HERO SECTION
-           ========================================================================== */
-
-        .hero {
-            min-height: 100svh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 120px 20px 60px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -10%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -50%;
-            left: -10%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .hero-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 var(--spacing-lg);
-            position: relative;
-            z-index: 1;
-            width: 100%;
-        }
-
-        .hero-text {
-            animation: slideInLeft 0.8s ease-out;
-        }
-
-        .hero-title {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            line-height: 1.1;
-        }
-
-        .hero-subtitle {
-            font-size: 1.5rem;
-            color: var(--color-accent-cyan);
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-        }
-
-        .hero-description {
-            font-size: 1.1rem;
-            color: var(--color-text-secondary);
-            margin-bottom: 2rem;
-            line-height: 1.8;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 0.875rem 2rem;
-            border-radius: var(--radius-lg);
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all var(--transition-base);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            white-space: nowrap;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-blue));
-            color: var(--color-bg-primary);
-            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 30px rgba(0, 217, 255, 0.5);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--color-accent-cyan);
-            border: 2px solid var(--color-accent-cyan);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(0, 217, 255, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .btn-large {
-            padding: 1.25rem 3rem;
-            font-size: 1.1rem;
-        }
-
-        .hero-visual {
-            animation: slideInRight 0.8s ease-out;
-        }
-
-        .code-window {
-            background: var(--color-bg-secondary);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.1);
-            backdrop-filter: blur(10px);
-        }
-
-        .code-header {
-            display: flex;
-            gap: 0.5rem;
-            padding: 1rem;
-            background: var(--color-bg-tertiary);
-            border-bottom: 1px solid var(--color-border);
-        }
-
-        .code-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-
-        .code-dot.red {
-            background: #FF5F56;
-        }
-
-        .code-dot.yellow {
-            background: #FFBD2E;
-        }
-
-        .code-dot.green {
-            background: #27C93F;
-        }
-
-        .code-block {
-            padding: 1.5rem;
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-            line-height: 1.6;
-            color: var(--color-accent-cyan);
-            overflow-x: auto;
-            max-width: 100%;
-        }
-
-        .code-block code {
-            background: none;
-            border: none;
-            padding: 0;
-            display: block;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            text-align: center;
-            animation: bounce 2s infinite;
-        }
-
-        .scroll-indicator span {
-            display: block;
-            font-size: 0.9rem;
-            color: var(--color-text-secondary);
-            margin-bottom: 0.5rem;
-        }
-
-        .scroll-arrow {
-            width: 2px;
-            height: 20px;
-            background: linear-gradient(180deg, var(--color-accent-cyan), transparent);
-            margin: 0 auto;
-            border-radius: 1px;
-        }
-
-        /* ============================================================================
-           ABOUT SECTION
-           ========================================================================== */
-
-        .about {
-            padding: 6rem var(--spacing-lg);
-            background: var(--color-bg-secondary);
-            border-top: 1px solid var(--color-border);
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-            font-size: 2.5rem;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--color-accent-cyan), var(--color-accent-purple));
-            margin: 1rem auto 0;
-            border-radius: 2px;
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 4rem;
-            align-items: start;
-        }
-
-        .about-text p {
-            margin-bottom: 1.5rem;
-            font-size: 1.05rem;
-            line-height: 1.8;
-        }
-
-        .about-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-        }
-
-        .about-focus {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-        }
-
-        .focus-item {
-            background: var(--color-bg-tertiary);
-            padding: 1.5rem;
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--color-border);
-            transition: all var(--transition-base);
-        }
-
-        .focus-item:hover {
-            border-color: var(--color-accent-cyan);
-            transform: translateY(-5px);
-            box-shadow: 0 0 20px rgba(0, 217, 255, 0.15);
-        }
-
-        .focus-item h3 {
-            color: var(--color-accent-cyan);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-card {
-            background: var(--color-bg-tertiary);
-            padding: 2rem;
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--color-border);
-            text-align: center;
-            transition: all var(--transition-base);
-        }
-
-        .stat-card:hover {
-            border-color: var(--color-accent-cyan);
-            transform: translateY(-5px);
-            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            font-size: 0.95rem;
-            color: var(--color-text-secondary);
-        }
-
-        /* ============================================================================
-           PROJECTS SECTION
-           ========================================================================== */
-
-        .projects {
-            padding: 6rem var(--spacing-lg);
-            background: var(--color-bg-primary);
-            border-top: 1px solid var(--color-border);
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .project-card {
-            background: var(--color-bg-secondary);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-xl);
-            padding: 2rem;
-            transition: all var(--transition-base);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.1), transparent);
-            transition: left 0.5s;
-        }
-
-        .project-card:hover {
-            border-color: var(--color-accent-cyan);
-            transform: translateY(-8px);
-            box-shadow: 0 0 30px rgba(0, 217, 255, 0.2);
-        }
-
-        .project-card:hover::before {
-            left: 100%;
-        }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 1;
-            gap: 1rem;
-        }
-
-        .project-title {
-            font-size: 1.5rem;
-            color: var(--color-text-primary);
-            flex: 1;
-            word-break: break-word;
-        }
-
-        .project-link {
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0, 217, 255, 0.1);
-            border-radius: var(--radius-md);
-            color: var(--color-accent-cyan);
-            transition: all var(--transition-base);
-            flex-shrink: 0;
-        }
-
-        .project-link:hover {
-            background: rgba(0, 217, 255, 0.2);
-            transform: scale(1.1);
-        }
-
-        .project-description {
-            color: var(--color-text-secondary);
-            margin-bottom: 1.5rem;
-            line-height: 1.7;
-            position: relative;
-            z-index: 1;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .tech-tag {
-            display: inline-block;
-            padding: 0.5rem 1rem;
-            background: rgba(0, 217, 255, 0.1);
-            color: var(--color-accent-cyan);
-            border-radius: var(--radius-md);
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 1px solid rgba(0, 217, 255, 0.3);
-            transition: all var(--transition-base);
-            white-space: nowrap;
-        }
-
-        .tech-tag:hover {
-            background: rgba(0, 217, 255, 0.2);
-            border-color: var(--color-accent-cyan);
-        }
-
-        /* ============================================================================
-           SKILLS SECTION
-           ========================================================================== */
-
-        .skills {
-            padding: 6rem var(--spacing-lg);
-            background: var(--color-bg-secondary);
-            border-top: 1px solid var(--color-border);
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .skill-category {
-            background: var(--color-bg-tertiary);
-            padding: 1.5rem;
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--color-border);
-            transition: all var(--transition-base);
-        }
-
-        .skill-category:hover {
-            border-color: var(--color-accent-cyan);
-            transform: translateY(-5px);
-            box-shadow: 0 0 20px rgba(0, 217, 255, 0.15);
-        }
-
-        .skill-category-title {
-            font-size: 1.25rem;
-            margin-bottom: 1.5rem;
-            color: var(--color-accent-cyan);
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .skill-item {
-            padding: 0.5rem 1rem;
-            background: rgba(0, 217, 255, 0.1);
-            border-radius: var(--radius-md);
-            font-size: 0.9rem;
-            color: var(--color-text-primary);
-            border: 1px solid rgba(0, 217, 255, 0.2);
-            transition: all var(--transition-base);
-            white-space: nowrap;
-        }
-
-        .skill-item:hover {
-            color: var(--color-accent-cyan);
-            background: rgba(0, 217, 255, 0.2);
-            border-color: var(--color-accent-cyan);
-        }
-
-        /* ============================================================================
-           CONTACT SECTION
-           ========================================================================== */
-
-        .contact {
-            padding: 6rem var(--spacing-lg);
-            background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
-            border-top: 1px solid var(--color-border);
-        }
-
-        .contact-subtitle {
-            text-align: center;
-            font-size: 1.1rem;
-            color: var(--color-text-secondary);
-            margin-bottom: 3rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            margin-bottom: 3rem;
-            align-items: center;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .contact-item h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: var(--color-accent-cyan);
-        }
-
-        .contact-link {
-            color: var(--color-text-secondary);
-            font-size: 1.05rem;
-            transition: all var(--transition-base);
-            display: inline-block;
-            word-break: break-all;
-        }
-
-        .contact-link:hover {
-            color: var(--color-accent-cyan);
-            transform: translateX(5px);
-        }
-
-        .contact-text {
-            color: var(--color-text-secondary);
-            font-size: 1.05rem;
-        }
-
-        .contact-social {
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .social-link {
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--color-bg-secondary);
-            border: 2px solid var(--color-border);
-            border-radius: var(--radius-lg);
-            color: var(--color-accent-cyan);
-            transition: all var(--transition-base);
-            flex-shrink: 0;
-        }
-
-        .social-link:hover {
-            border-color: var(--color-accent-cyan);
-            background: rgba(0, 217, 255, 0.1);
-            transform: translateY(-5px);
-            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
-        }
-
-        .cta-section {
-            text-align: center;
-        }
-
-        /* ============================================================================
-           FOOTER
-           ========================================================================== */
-
-        .footer {
-            padding: 2rem var(--spacing-lg);
-            background: var(--color-bg-tertiary);
-            border-top: 1px solid var(--color-border);
-            text-align: center;
-            color: var(--color-text-secondary);
-            font-size: 0.95rem;
-        }
-
-        /* ============================================================================
-           ANIMATIONS
-           ========================================================================== */
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes bounce {
-            0%, 100% {
-                transform: translateX(-50%) translateY(0);
-            }
-            50% {
-                transform: translateX(-50%) translateY(-10px);
-            }
-        }
-
-        /* ============================================================================
-           PROFILE IMAGE
-           ========================================================================== */
-
-        .profile-image {
-            margin-bottom: 1.5rem;
-        }
-
-        .profile-image img {
-            width: 140px;
-            height: 140px;
-            border-radius: 12px;
-            object-fit: cover;
-            border: 3px solid #00D9FF;
-            box-shadow: 0 0 25px rgba(0, 217, 255, 0.4);
-            transition: all 0.3s ease;
-        }
-
-        .profile-image img:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 35px rgba(0, 217, 255, 0.6);
-        }
-
-        /* ============================================================================
-           RESPONSIVE DESIGN - TABLET (900px and below)
-           ========================================================================== */
-
-        @media (max-width: 900px) {
-            :root {
-                --spacing-lg: 1.5rem;
-                --spacing-xl: 2rem;
-                --spacing-2xl: 3rem;
-            }
-
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .hero-visual {
-                width: 100%;
-            }
-
-            .code-window {
-                width: 100%;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .contact-social {
-                justify-content: center;
-            }
-        }
-
-        /* ============================================================================
-           RESPONSIVE DESIGN - TABLET (768px and below)
-           ========================================================================== */
-
-        @media (max-width: 768px) {
-            :root {
-                --spacing-lg: 1.5rem;
-                --spacing-xl: 2rem;
-                --spacing-2xl: 3rem;
-            }
-
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            h2 {
-                font-size: 1.8rem;
-            }
-
-            .nav-menu {
-                position: fixed;
-                top: 70px;
-                left: 0;
-                width: 100%;
-                height: calc(100vh - 70px);
-                background: var(--color-bg-primary);
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                gap: 2rem;
-                display: none;
-            }
-
-            .nav-menu.active {
-                display: flex;
-            }
-
-            .nav-link {
-                padding: 1rem var(--spacing-lg);
-                border-bottom: 1px solid var(--color-border);
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .hamburger.active span:nth-child(1) {
-                transform: rotate(45deg) translate(8px, 8px);
-            }
-
-            .hamburger.active span:nth-child(2) {
-                opacity: 0;
-            }
-
-            .hamburger.active span:nth-child(3) {
-                transform: rotate(-45deg) translate(7px, -7px);
-            }
-
-            .hero {
-                padding: 100px 20px 40px;
-            }
-
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .hero-title {
-                font-size: 2.5rem;
-            }
-
-            .hero-subtitle {
-                font-size: 1.2rem;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                width: 100%;
-            }
-
-            .btn {
-                width: 100%;
-            }
-
-            .about {
-                padding: 4rem var(--spacing-lg);
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .about-stats {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .about-focus {
-                grid-template-columns: 1fr;
-            }
-
-            .projects {
-                padding: 4rem var(--spacing-lg);
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .skills {
-                padding: 4rem var(--spacing-lg);
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact {
-                padding: 4rem var(--spacing-lg);
-            }
-
-            .contact-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-                text-align: center;
-            }
-
-            .contact-social {
-                justify-content: center;
-            }
-
-            .code-block {
-                font-size: 0.8rem;
-                padding: 1rem;
-            }
-
-            .profile-image {
-                display: flex;
-                justify-content: center;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .scroll-to-top {
-                bottom: 20px;
-                right: 20px;
-                width: 45px;
-                height: 45px;
-                font-size: 20px;
-            }
-        }
-
-        /* ============================================================================
-           RESPONSIVE DESIGN - MOBILE (600px and below)
-           ========================================================================== */
-
-        @media (max-width: 600px) {
-            .btn {
-                width: 100%;
-                padding: 0.75rem 1.5rem;
-                font-size: 0.95rem;
-            }
-
-            .btn-large {
-                padding: 1rem 2rem;
-                font-size: 1rem;
-            }
-
-            .container {
-                padding: 0 1rem;
-            }
-
-            .nav-container {
-                padding: 0.75rem 1rem;
-            }
-
-            .hero {
-                padding: 80px 15px 30px;
-                min-height: auto;
-            }
-
-            .hero-content {
-                padding: 0;
-            }
-
-            .hero-title {
-                font-size: 1.8rem;
-                margin-bottom: 0.75rem;
-            }
-
-            .hero-subtitle {
-                font-size: 1rem;
-                margin-bottom: 1rem;
-            }
-
-            .hero-description {
-                font-size: 0.95rem;
-                margin-bottom: 1.5rem;
-            }
-
-            .hero-buttons {
-                gap: 0.75rem;
-            }
-
-            .project-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .project-title {
-                font-size: 1.25rem;
-            }
-
-            .project-link {
-                align-self: flex-start;
-            }
-
-            .tech-tag {
-                padding: 0.4rem 0.8rem;
-                font-size: 0.8rem;
-            }
-
-            .skill-item {
-                padding: 0.4rem 0.8rem;
-                font-size: 0.85rem;
-            }
-
-            .stat-number {
-                font-size: 2rem;
-            }
-
-            .contact-item h3 {
-                font-size: 1rem;
-            }
-
-            .contact-link,
-            .contact-text {
-                font-size: 1rem;
-            }
-
-            .social-link {
-                width: 45px;
-                height: 45px;
-            }
-
-            .social-link svg {
-                width: 20px;
-                height: 20px;
-            }
-
-            .code-block {
-                padding: 0.75rem;
-                font-size: 0.75rem;
-                line-height: 1.4;
-            }
-
-            .about {
-                padding: 3rem 1rem;
-            }
-
-            .projects {
-                padding: 3rem 1rem;
-            }
-
-            .skills {
-                padding: 3rem 1rem;
-            }
-
-            .contact {
-                padding: 3rem 1rem;
-            }
-
-            .section-title {
-                font-size: 1.5rem;
-                margin-bottom: 2rem;
-            }
-
-            .section-title::after {
-                width: 50px;
-            }
-
-            .about-text p {
-                font-size: 1rem;
-                margin-bottom: 1rem;
-            }
-
-            .focus-item {
-                padding: 1rem;
-            }
-
-            .focus-item h3 {
-                font-size: 1rem;
-                margin-bottom: 0.5rem;
-            }
-
-            .skill-category {
-                padding: 1rem;
-            }
-
-            .skill-category-title {
-                font-size: 1.1rem;
-                margin-bottom: 1rem;
-            }
-
-            .profile-image img {
-                width: 120px;
-                height: 120px;
-            }
-        }
-
-        /* ============================================================================
-           RESPONSIVE DESIGN - SMALL MOBILE (480px and below)
-           ========================================================================== */
-
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 1.75rem;
-            }
-
-            h2 {
-                font-size: 1.3rem;
-            }
-
-            h3 {
-                font-size: 1.1rem;
-            }
-
-            .nav-logo {
-                font-size: 1.2rem;
-            }
-
-            .hero {
-                padding: 70px 12px 20px;
-            }
-
-            .hero-title {
-                font-size: 1.5rem;
-            }
-
-            .hero-subtitle {
-                font-size: 0.9rem;
-            }
-
-            .hero-description {
-                font-size: 0.9rem;
-                line-height: 1.6;
-            }
-
-            .hero::before,
-            .hero::after {
-                width: 300px;
-                height: 300px;
-            }
-
-            .about-stats {
-                grid-template-columns: 1fr;
-            }
-
-            .stat-number {
-                font-size: 1.75rem;
-            }
-
-            .stat-card {
-                padding: 1.5rem;
-            }
-
-            .contact-info {
-                gap: 1.5rem;
-            }
-
-            .container {
-                padding: 0 0.75rem;
-            }
-
-            .section-title {
-                font-size: 1.3rem;
-            }
-
-            .project-card {
-                padding: 1.5rem;
-            }
-
-            .project-description {
-                font-size: 0.95rem;
-            }
-
-            .scroll-to-top {
-                bottom: 15px;
-                right: 15px;
-                width: 40px;
-                height: 40px;
-                font-size: 18px;
-            }
-
-            .profile-image img {
-                width: 100px;
-                height: 100px;
-            }
-        }
-
-        /* ============================================================================
-           RESPONSIVE DESIGN - EXTRA SMALL (below 360px)
-           ========================================================================== */
-
-        @media (max-width: 360px) {
-            h1 {
-                font-size: 1.5rem;
-            }
-
-            h2 {
-                font-size: 1.2rem;
-            }
-
-            .hero-title {
-                font-size: 1.3rem;
-                margin-bottom: 0.5rem;
-            }
-
-            .hero-subtitle {
-                font-size: 0.85rem;
-            }
-
-            .hero-description {
-                font-size: 0.85rem;
-            }
-
-            .btn {
-                padding: 0.6rem 1.2rem;
-                font-size: 0.9rem;
-            }
-
-            .code-block {
-                font-size: 0.7rem;
-                padding: 0.5rem;
-            }
-
-            .hero {
-                padding: 60px 10px 15px;
-            }
-
-            .container {
-                padding: 0 0.5rem;
-            }
-
-            .nav-container {
-                padding: 0.5rem 0.75rem;
-            }
-        }
-        /* ── FEATURED PROJECT CARDS ── */
-.featured-project {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    background: var(--color-bg-secondary);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    margin-bottom: 2rem;
-    transition: border-color 0.3s, box-shadow 0.3s;
-}
-.featured-project:hover {
-    border-color: rgba(0, 217, 255, 0.3);
-    box-shadow: 0 0 40px rgba(0, 217, 255, 0.08);
-}
-.featured-project.reverse {
-    direction: rtl;
-}
-.featured-project.reverse .featured-body {
-    direction: ltr;
-}
-.featured-img {
-    position: relative;
-    overflow: hidden;
-    min-height: 300px;
-    direction: ltr;
-}
-.featured-img img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-    display: block;
-}
-.featured-project:hover .featured-img img {
-    transform: scale(1.04);
-}
-.featured-img-placeholder {
-    width: 100%; height: 100%; min-height: 300px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 4rem;
-}
-.placeholder-ml {
-    background: linear-gradient(135deg, #050f1a, #001829, #002a3a);
-}
-.placeholder-bi {
-    background: linear-gradient(135deg, #1a0d00, #291500, #1a1000);
-}
-.featured-img-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(135deg,
-        rgba(0,217,255,0.04) 0%,
-        transparent 60%);
-    pointer-events: none;
-}
-.featured-body {
-    padding: 2.25rem;
-    display: flex; flex-direction: column;
-    justify-content: center;
-}
-.featured-badge {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    padding: 0.3rem 0.85rem;
-    border-radius: 99px;
-    font-size: 0.72rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.08em;
-    margin-bottom: 1rem;
-    width: fit-content;
-}
-.badge-ml {
-    background: rgba(0, 217, 255, 0.1);
-    border: 1px solid rgba(0, 217, 255, 0.3);
-    color: var(--color-accent-cyan);
-}
-.badge-bi {
-    background: rgba(255, 183, 3, 0.1);
-    border: 1px solid rgba(255, 183, 3, 0.35);
-    color: #FFB703;
-}
-.featured-body h3 {
-    font-size: 1.5rem; font-weight: 700;
-    color: var(--color-text-primary);
-    margin-bottom: 0.75rem;
-    letter-spacing: -0.01em;
-}
-.featured-body p {
-    font-size: 0.9rem;
-    color: var(--color-text-secondary);
-    line-height: 1.75;
-    margin-bottom: 1.25rem;
-}
-.metric-row {
-    display: flex; flex-wrap: wrap; gap: 0.5rem;
-    margin-bottom: 1.25rem;
-}
-.metric-chip {
-    padding: 0.35rem 0.85rem;
-    background: var(--color-bg-tertiary);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    font-size: 0.78rem; font-weight: 600;
-    color: var(--color-text-primary);
-}
-.metric-chip .k {
-    color: var(--color-text-secondary);
-    font-weight: 400;
-    margin-right: 0.2rem;
-}
-.featured-tags {
-    display: flex; flex-wrap: wrap; gap: 0.5rem;
-    margin-bottom: 1.5rem;
-}
-.featured-tag {
-    padding: 0.3rem 0.75rem;
-    background: var(--color-bg-tertiary);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    font-size: 0.78rem;
-    color: var(--color-text-secondary);
-}
-.featured-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-.feat-btn {
-    padding: 0.6rem 1.25rem;
-    border-radius: var(--radius-lg);
-    font-size: 0.875rem; font-weight: 600;
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    transition: all var(--transition-base);
-    cursor: pointer;
-}
-.feat-btn-primary {
-    background: linear-gradient(135deg,
-        var(--color-accent-cyan), var(--color-accent-blue));
-    color: var(--color-bg-primary);
-    box-shadow: 0 0 16px rgba(0, 217, 255, 0.2);
-}
-.feat-btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 28px rgba(0, 217, 255, 0.4);
-}
-.feat-btn-secondary {
-    background: transparent;
-    border: 1px solid var(--color-border);
-    color: var(--color-text-primary);
-}
-.feat-btn-secondary:hover {
-    background: rgba(0, 217, 255, 0.06);
-    border-color: rgba(0, 217, 255, 0.3);
-    transform: translateY(-2px);
-}
-.projects-section-label {
-    font-size: 0.75rem; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.1em;
-    color: var(--color-accent-cyan);
-    margin-bottom: 0.5rem;
-}
-.other-projects-heading {
-    font-size: 1.1rem; font-weight: 600;
-    color: var(--color-text-secondary);
-    margin-bottom: 1.5rem;
-    padding-top: 0.5rem;
-    border-top: 1px solid var(--color-border);
-}
-
-/* Responsive for featured cards */
-@media (max-width: 900px) {
-    .featured-project,
-    .featured-project.reverse {
-        grid-template-columns: 1fr;
-        direction: ltr;
-    }
-    .featured-img { min-height: 220px; }
-}
-.placeholder-bakery-cake {
-    background: linear-gradient(135deg, #1a0a0a, #2d1515, #1a0f08);
-}
-.placeholder-property {
-    background: linear-gradient(135deg, #0a1a14, #0d2d20, #081a14);
-}
-.placeholder-messaging {
-    background: linear-gradient(135deg, #0a0a1a, #12122d, #0a0a1f);
-}
-.placeholder-bakery {
-    background: linear-gradient(135deg, #1a0d00, #2d1a00, #1a1000);
-}
-    </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parthrajsinh (Parth) Dabhi | Data, AI, Software & Business Systems</title>
+  <meta name="description" content="Parth Dabhi: MSc International Information Systems student at FAU Erlangen-Nürnberg. Builds AI agent memory (ctxv0), energy-price forecasting and optimisation tools, Power BI dashboards and full-stack apps. Open to Werkstudent and internship roles.">
+  <meta name="keywords" content="Parth Dabhi, Parthrajsinh Dabhi, Werkstudent, Data Analyst, Business Analyst, AI, Machine Learning, Software Engineer, Power BI, Python, FAU, Nuremberg, ctxv0">
+  <meta name="author" content="Parthrajsinh Dabhi">
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:title" content="Parth Dabhi | Data, AI, Software & Business Systems">
+  <meta property="og:description" content="Memory layer for AI agents, German power-price decision engine, forecasting and BI dashboards. MSc @ FAU, open to Werkstudent roles.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://parthrajsinh-dabhi.github.io/">
+  <meta property="og:image" content="https://parthrajsinh-dabhi.github.io/assets/img/planer-chp.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='26' text-anchor='middle' fill='%2305070d'%3EPD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Parthrajsinh Dabhi",
+    "alternateName": "Parth Dabhi",
+    "url": "https://parthrajsinh-dabhi.github.io/",
+    "jobTitle": "MSc International Information Systems student",
+    "alumniOf": "Sal Institute of Technology and Engineering Research",
+    "affiliation": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+    "address": { "@type": "PostalAddress", "addressLocality": "Nuremberg", "addressCountry": "DE" },
+    "sameAs": ["https://github.com/Parthrajsinh-Dabhi", "https://linkedin.com/in/parthrajsinhdabhi"]
+  }
+  </script>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="#home" class="logo-link">
-                    <span class="logo-bracket">&lt;</span>
-                    <span class="logo-text">PD</span>
-                    <span class="logo-bracket">/&gt;</span>
-                </a>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
+  <div class="bg-ambient" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="progress-bar" aria-hidden="true"></div>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <div class="profile-image">
-                    <img src="Parth_IMG.png" alt="Parthrajsinh Dabhi">
-                </div>
-                <h1 class="hero-title">
-                    <span class="gradient-text">Parthrajsinh Dabhi</span>
-                </h1>
-                <p class="hero-subtitle">Full-Stack Developer | Data, AI & Business Systems</p>
-                <p class="hero-description">
-                    Master's student in International Information Systems with hands-on experience building full-stack applications and data-driven workflows. Experienced in developing scalable systems while considering business requirements, with a focus on data, AI-assisted solutions, and practical problem solving.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="code-window">
-                    <div class="code-header">
-                        <span class="code-dot red"></span>
-                        <span class="code-dot yellow"></span>
-                        <span class="code-dot green"></span>
-                    </div>
-                    <pre class="code-block"><code>const developer = {
-  name: "Parthrajsinh",
-  location: "Nuremberg, DE",
-  skills: ["React", "Node", "Python", 
-           "TypeScript", "APIs", "SQL", 
-           "MongoDB"],
-  mindset: "Building scalable systems 
-            with business impact"
-}</code></pre>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <span>Scroll to explore</span>
-            <div class="scroll-arrow"></div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>
-                        I'm a Master's student in International Information Systems at Friedrich-Alexander-Universität Erlangen-Nürnberg, with hands-on experience building full-stack applications and data-driven workflows.
-                    </p>
-                    <p>
-                        I have worked on production-oriented systems involving REST APIs, dashboards, and real-time features, focusing on writing clean, scalable code and contributing effectively in collaborative development environments.
-                    </p>
-                    <p>
-                        I'm particularly interested in developing systems that combine software, data, and business impact, with a growing focus on AI-assisted solutions and automation. 
-                    </p>
-                </div>
-                <div class="about-focus">
-                    <div class="focus-item">
-                        <h3>💻 Software Development</h3>
-                        <p>Building scalable web applications with modern frontend and backend technologies.</p>
-                    </div>
-
-                    <div class="focus-item">
-                        <h3>📊 Data & Analytics</h3>
-                        <p>Working with data, APIs, and structured systems to derive insights and improve decisions.</p>
-                    </div>
-
-                    <div class="focus-item">
-                        <h3>🤖 AI & Automation</h3>
-                        <p>Exploring AI-driven workflows and automation to enhance productivity and systems.</p>
-                    </div>
-
-                    <div class="focus-item">
-                        <h3>🔐 Systems & Security</h3>
-                        <p>Understanding system design, reliability, and basic security practices in applications.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
+  <!-- ============================== NAV ============================== -->
+  <nav class="nav" aria-label="Main">
     <div class="container">
-        <div class="projects-section-label">Featured Work</div>
-        <h2 class="section-title">Projects</h2>
-
-        <!-- FEATURED: ML Forecasting Model -->
-        <div class="featured-project">
-            <div class="featured-img">
-                <!--
-                    Once you add screenshots to your repo, replace the
-                    placeholder div below with:
-                    <img src="Dashboard/screenshots/page3_forecast_performance.png"
-                         alt="German Energy Forecast Model Performance">
-                -->
-                <div class="featured-img-placeholder placeholder-ml">⚡</div>
-                <div class="featured-img-overlay"></div>
-            </div>
-            <div class="featured-body">
-                <div class="featured-badge badge-ml">⚡ ML · Time-Series · Python</div>
-                <h3>German Energy Price Forecasting</h3>
-                <p>
-                    End-to-end forecasting system on 10,182 hours of real SMARD data.
-                    Leakage-free feature engineering, walk-forward validation, and
-                    XGBoost with SHAP explainability — beats the naive price-lag
-                    baseline that already achieves R² of 0.887.
-                </p>
-                <div class="metric-row">
-                    <div class="metric-chip"><span class="k">MAE</span>5.89 €/MWh</div>
-                    <div class="metric-chip"><span class="k">R²</span>0.9179</div>
-                    <div class="metric-chip"><span class="k">WMAPE</span>6.1%</div>
-                    <div class="metric-chip"><span class="k">Data</span>10,182 hrs</div>
-                </div>
-                <div class="featured-tags">
-                    <span class="featured-tag">Python</span>
-                    <span class="featured-tag">XGBoost</span>
-                    <span class="featured-tag">SHAP</span>
-                    <span class="featured-tag">Scikit-learn</span>
-                    <span class="featured-tag">Pandas</span>
-                    <span class="featured-tag">TimeSeriesSplit</span>
-                </div>
-                <div class="featured-links">
-                    <a href="https://github.com/Parthrajsinh-Dabhi/German-Energy-Forecast/blob/main/Notebooks/analysis.ipynb"
-                       class="feat-btn feat-btn-primary" target="_blank">
-                        View Notebook →
-                    </a>
-                    <a href="https://github.com/Parthrajsinh-Dabhi/German-Energy-Forecast"
-                       class="feat-btn feat-btn-secondary" target="_blank">
-                        Full Repo
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- FEATURED: Power BI Dashboard -->
-        <div class="featured-project reverse">
-            <div class="featured-img">
-                <!--
-                    Replace placeholder with:
-                    <img src="Dashboard/screenshots/page4_spike_detection.png"
-                         alt="Energy Analytics Power BI Dashboard">
-                -->
-                <div class="featured-img-placeholder placeholder-bi">📊</div>
-                <div class="featured-img-overlay"></div>
-            </div>
-            <div class="featured-body">
-                <div class="featured-badge badge-bi">📊 Power BI · DAX · Business Intelligence</div>
-                <h3>Energy Market Analytics Dashboard</h3>
-                <p>
-                    5-page interactive Power BI dashboard translating XGBoost
-                    forecasts into operational decisions. Spike detection identified
-                    244 price events concentrated in the 17–21h window. WMAPE
-                    computed using weighted metrics to handle Germany's 573
-                    negative-price hours in 2025.
-                </p>
-                <div class="metric-row">
-                    <div class="metric-chip"><span class="k">Spikes</span>244 detected</div>
-                    <div class="metric-chip"><span class="k">sMAPE</span>9.9%</div>
-                    <div class="metric-chip"><span class="k">Pages</span>5</div>
-                    <div class="metric-chip"><span class="k">Period</span>Jan 25–Feb 26</div>
-                </div>
-                <div class="featured-tags">
-                    <span class="featured-tag">Power BI</span>
-                    <span class="featured-tag">DAX</span>
-                    <span class="featured-tag">SMARD Data</span>
-                    <span class="featured-tag">Risk Analytics</span>
-                    <span class="featured-tag">Trading Signals</span>
-                </div>
-                <div class="featured-links">
-                    <!-- Replace YOUR_POWERBI_LINK once you publish -->
-                    <a href="https://github.com/Parthrajsinh-Dabhi/German-Energy-Forecast/tree/main/Dashboards"
-                       class="feat-btn feat-btn-primary" target="_blank">
-                        View Dashboard →
-                    </a>
-                    <a href="https://github.com/Parthrajsinh-Dabhi/German-Energy-Forecast"
-                       class="feat-btn feat-btn-secondary" target="_blank">
-                        GitHub
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- OTHER PROJECTS -->
-        
-        <!-- OTHER PROJECTS -->
-<p class="other-projects-heading">Other Projects</p>
-
-<!-- Cake Bakery Website -->
-<div class="featured-project">
-    <div class="featured-img">
-        <div class="featured-img-placeholder placeholder-bakery-cake">🎂</div>
-        <div class="featured-img-overlay"></div>
+      <a href="#home" class="logo" aria-label="Back to top">
+        <span class="logo-mark">PD</span>
+        <span class="logo-name">Parth Dabhi<small>DATA · AI · SOFTWARE · BUSINESS</small></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#explore">3D Data</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#leadership">Beyond code</a></li>
+        <li><a href="#contact" class="nav-cta">Let's talk</a></li>
+      </ul>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     </div>
-    <div class="featured-body">
-        <div class="featured-badge badge-fullstack">⚛️ React · Vite · E-Commerce</div>
-        <h3>Cake Bakery Website</h3>
-        <p>
-            Production-ready React e-commerce website for a bakery business.
-            Full shopping cart with real-time state updates, multi-page routing,
-            product detail pages, checkout flow, and course registration — deployed
-            on Vercel with zero-configuration CI/CD.
+  </nav>
+
+  <main>
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" id="home">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-labels" id="hero-labels" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-text">
+        <div class="status-pill reveal"><span class="pulse"></span>Open to Werkstudent &amp; internship roles · 10–20 h/week · Bavaria or remote</div>
+        <h1 class="reveal reveal-d1"><span class="thin">Hi, I'm</span>Parthrajsinh <span class="grad-text">(Parth)</span> Dabhi</h1>
+        <p class="hero-role reveal reveal-d2">I build <span class="typed" id="typed">memory layers for AI agents</span></p>
+        <p class="hero-desc reveal reveal-d2">
+          MSc International Information Systems student at <strong>FAU Erlangen-Nürnberg</strong>, with a year of full-stack work behind me.
+          I build software that turns data into decisions: a <strong>memory layer for AI agents</strong> (my startup, ctxv0),
+          an <strong>optimiser for German power prices</strong>, forecasting models and Power BI dashboards. I test each one against a simple baseline and publish the results, including the weak ones.
         </p>
-        <div class="featured-tags">
-            <span class="featured-tag">React 19</span>
-            <span class="featured-tag">Vite</span>
-            <span class="featured-tag">React Router</span>
-            <span class="featured-tag">Bootstrap 5</span>
-            <span class="featured-tag">CSS3</span>
-            <span class="featured-tag">FontAwesome</span>
+        <div class="hero-actions reveal reveal-d3">
+          <a href="#work" class="btn btn-primary magnetic">See my work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="#contact" class="btn btn-ghost magnetic">Get in touch</a>
+          <a href="https://github.com/Parthrajsinh-Dabhi" target="_blank" rel="noopener" class="btn btn-ghost magnetic" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub</a>
+          <a href="https://linkedin.com/in/parthrajsinhdabhi" target="_blank" rel="noopener" class="btn btn-ghost magnetic" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
         </div>
-        <div class="featured-links">
-            <a href="https://github.com/Parthrajsinh-Dabhi/Bakery_Main"
-               class="feat-btn feat-btn-primary" target="_blank">
-                View Code →
-            </a>
+        <div class="hero-fields reveal reveal-d4">
+          <span class="chip" style="color:var(--data)"><span class="dot"></span>Data Analytics &amp; BI</span>
+          <span class="chip" style="color:var(--ai)"><span class="dot"></span>AI / ML</span>
+          <span class="chip" style="color:var(--soft)"><span class="dot"></span>Software Engineering</span>
+          <span class="chip" style="color:var(--energy)"><span class="dot"></span>Optimisation &amp; Energy</span>
+          <span class="chip" style="color:var(--biz)"><span class="dot"></span>Business &amp; Startups</span>
         </div>
-    </div>
-</div>
+      </div>
 
-<!-- Bakery Management System -->
-<div class="featured-project reverse">
-    <div class="featured-img">
-        <div class="featured-img-placeholder placeholder-bakery">🧁</div>
-        <div class="featured-img-overlay"></div>
-    </div>
-    <div class="featured-body">
-        <div class="featured-badge badge-fullstack">🛠 Full-Stack · REST APIs · Dashboards</div>
-        <h3>Bakery Management System</h3>
-        <p>
-            Full-stack business management system handling products, orders, and
-            admin workflows for a bakery operation. REST APIs connect an interactive
-            dashboard frontend to a MongoDB backend — supporting end-to-end
-            operational monitoring and order tracking across modules.
-        </p>
-        <div class="featured-tags">
-            <span class="featured-tag">React</span>
-            <span class="featured-tag">Node.js</span>
-            <span class="featured-tag">MongoDB</span>
-            <span class="featured-tag">REST APIs</span>
+      <div class="id-card-wrap reveal reveal-d2">
+        <div class="id-card" id="id-card">
+          <div class="photo">
+            <img src="assets/img/parth.webp" alt="Portrait of Parth Dabhi" width="381" height="416">
+            <div class="photo-caption">📍 Nuremberg, Germany</div>
+          </div>
+          <div class="id-meta">
+            <div class="id-row"><span>Studying</span><span>MSc Int. Information Systems, FAU</span></div>
+            <div class="id-row"><span>Building</span><span>ctxv0 · memory for AI agents</span></div>
+            <div class="id-row"><span>Before</span><span>3 software roles, India</span></div>
+            <div class="id-row"><span>Speaks</span><span>EN C1 · DE A2 · HI · GU</span></div>
+          </div>
+          <div class="glare"></div>
         </div>
-        <div class="featured-links">
-            <a href="https://github.com/Parthrajsinh-Dabhi/Bakery_Main"
-               class="feat-btn feat-btn-primary" target="_blank">
-                View Code →
-            </a>
-        </div>
+      </div>
     </div>
-</div>
+    <div class="scroll-hint" aria-hidden="true"><div class="mouse"></div>SCROLL</div>
+  </section>
 
-<!-- Property Search Platform -->
-<div class="featured-project">
-    <div class="featured-img">
-        <div class="featured-img-placeholder placeholder-property">🏠</div>
-        <div class="featured-img-overlay"></div>
+  <!-- ============================== MARQUEE ============================== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track">
+      <span class="marquee-item"><i></i>Python</span><span class="marquee-item"><i></i>SQL &amp; DAX</span>
+      <span class="marquee-item"><i></i>Power BI</span><span class="marquee-item"><i></i>XGBoost &amp; SHAP</span>
+      <span class="marquee-item"><i></i>MCP servers</span><span class="marquee-item"><i></i>LLM memory &amp; retrieval</span>
+      <span class="marquee-item"><i></i>PuLP + HiGHS (MILP)</span><span class="marquee-item"><i></i>FastAPI</span>
+      <span class="marquee-item"><i></i>React + TypeScript</span><span class="marquee-item"><i></i>Node.js</span>
+      <span class="marquee-item"><i></i>pytest · Vitest</span><span class="marquee-item"><i></i>German power market</span>
+      <span class="marquee-item"><i></i>Startup building</span><span class="marquee-item"><i></i>Community leadership</span>
     </div>
-    <div class="featured-body">
-        <div class="featured-badge badge-fullstack">🏗 React · TypeScript · MySQL</div>
-        <h3>Property Search Platform</h3>
-        <p>
-            Real estate platform supporting property search, dynamic quotation
-            generation, and enquiry management. TypeScript frontend with efficient
-            component architecture and smooth UX across listing and detail flows,
-            integrated with a MySQL backend via REST APIs.
-        </p>
-        <div class="featured-tags">
-            <span class="featured-tag">React</span>
-            <span class="featured-tag">TypeScript</span>
-            <span class="featured-tag">MySQL</span>
-            <span class="featured-tag">API Integration</span>
-        </div>
-        <div class="featured-links">
-            <a href="https://github.com/Parthrajsinh-Dabhi/Shreeji_Main"
-               class="feat-btn feat-btn-primary" target="_blank">
-                View Code →
-            </a>
-        </div>
-    </div>
-</div>
+  </div>
 
-<!-- Messaging & Order Coordination -->
-<div class="featured-project reverse">
-    <div class="featured-img">
-        <div class="featured-img-placeholder placeholder-messaging">💬</div>
-        <div class="featured-img-overlay"></div>
+  <!-- ============================== STATS ============================== -->
+  <section class="stats" aria-label="Highlights">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat reveal" style="--accent:var(--ai)">
+          <div class="stat-num"><span data-count="92">92</span><span class="unit">%</span></div>
+          <div class="stat-label">fewer tokens per question than sending the full history, with higher accuracy</div>
+          <div class="stat-src">ctxv0 · LongMemEval</div>
+        </div>
+        <div class="stat reveal reveal-d1" style="--accent:var(--energy)">
+          <div class="stat-num">−<span data-count="31">31</span><span class="unit">%</span></div>
+          <div class="stat-label">next-day price forecast error vs the best naive baseline</div>
+          <div class="stat-src">Strompreis-Planer · 179 unseen days</div>
+        </div>
+        <div class="stat reveal reveal-d2" style="--accent:var(--soft)">
+          <div class="stat-num"><span data-count="653">653</span></div>
+          <div class="stat-label">automated tests in one project (611 pytest + 42 Vitest)</div>
+          <div class="stat-src">Strompreis-Planer</div>
+        </div>
+        <div class="stat reveal reveal-d3" style="--accent:var(--data)">
+          <div class="stat-num"><span data-count="120">120</span></div>
+          <div class="stat-label">agents writing at once in a load test, with no lost writes</div>
+          <div class="stat-src">ctxv0 · Linux load test</div>
+        </div>
+        <div class="stat reveal reveal-d4" style="--accent:var(--pink)">
+          <div class="stat-num"><span data-count="41">41</span><span class="unit">k</span></div>
+          <div class="stat-label">views on the first Rangtaali Garba choreography video</div>
+          <div class="stat-src">Community co-founder</div>
+        </div>
+      </div>
     </div>
-    <div class="featured-body">
-        <div class="featured-badge badge-fullstack">⚡ Real-Time · WebSockets · Node.js</div>
-        <h3>Messaging & Order Coordination</h3>
-        <p>
-            Real-time buyer-seller messaging and order coordination system built on
-            event-driven architecture. WebSocket connections deliver instant message
-            updates and live order status changes across buyer and seller interfaces,
-            with Node.js backend ensuring consistent state sync.
+  </section>
+
+  <!-- ============================== ABOUT / WHAT I DO ============================== -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">What I do</span>
+        <h2 class="section-title">Between <span class="grad-text">tech</span> and <span class="grad-text">business</span></h2>
+        <p class="section-sub">
+          Most of my projects start with a business question (what should a plant run tomorrow? which social enterprise needs help? why do agents forget?)
+          and end in working software. I'm comfortable in a notebook, in a codebase and in front of the people who will use what I build.
         </p>
-        <div class="featured-tags">
-            <span class="featured-tag">React</span>
-            <span class="featured-tag">WebSockets</span>
-            <span class="featured-tag">Node.js</span>
-            <span class="featured-tag">Real-time</span>
-        </div>
-        <div class="featured-links">
-            <a href="https://github.com/Parthrajsinh-Dabhi/Buyer_Talk_Main"
-               class="feat-btn feat-btn-primary" target="_blank">
-                View Code →
-            </a>
-        </div>
+      </div>
+
+      <div class="domains">
+        <article class="card domain tilt reveal" style="--c:var(--data)">
+          <div class="domain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h3>Data Analytics &amp; BI</h3>
+          <p>Cleaning messy data, writing SQL and DAX, and building dashboards that management can act on. Power BI, Streamlit, ECharts.</p>
+          <div class="proof"><b>→</b> 5-page Power BI dashboard on German market data, published to Power BI Service</div>
+          <div class="glare"></div>
+        </article>
+        <article class="card domain tilt reveal reveal-d1" style="--c:var(--ai)">
+          <div class="domain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><path d="M6 7l4 3.5M18 7l-4 3.5M6 17l4-3.5M18 17l-4-3.5"/></svg></div>
+          <h3>AI &amp; Machine Learning</h3>
+          <p>Time-series forecasting, quantile regression, calibration and SHAP, plus LLM memory, retrieval, MCP servers and benchmark evaluation.</p>
+          <div class="proof"><b>→</b> P10/P50/P90 price forecast, 31% below the naive baseline</div>
+          <div class="glare"></div>
+        </article>
+        <article class="card domain tilt reveal reveal-d2" style="--c:var(--soft)">
+          <div class="domain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></div>
+          <h3>Software Engineering</h3>
+          <p>React + TypeScript, FastAPI, Node.js and Angular, with tests, CI and documentation as standard. I've done this professionally in three teams.</p>
+          <div class="proof"><b>→</b> Shipped features at InventiveIQ that cut maintenance effort by about 30%</div>
+          <div class="glare"></div>
+        </article>
+        <article class="card domain tilt reveal" style="--c:var(--energy)">
+          <div class="domain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+          <h3>Optimisation &amp; Energy</h3>
+          <p>Mixed-integer programming (PuLP + HiGHS) for scheduling under real constraints, plus German power-market domain knowledge: EPEX day-ahead, KWKG, CO₂ pricing, grid fees.</p>
+          <div class="proof"><b>→</b> My plan's cost matched an independently written LP to the cent: 93.78 € = 93.78 €</div>
+          <div class="glare"></div>
+        </article>
+        <article class="card domain tilt reveal reveal-d1" style="--c:var(--biz)">
+          <div class="domain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg></div>
+          <h3>Business &amp; Entrepreneurship</h3>
+          <p>Founder of ctxv0, co-founder of a Garba community that now runs in several cities, Proov Campus Ambassador and EIH Mittelfranken participant. My seminar paper looked at why the Mittelstand can't measure what AI coding tools are worth to it.</p>
+          <div class="proof"><b>→</b> Customer interviews with CHP operators and energy managers shaped the Strompreis-Planer</div>
+          <div class="glare"></div>
+        </article>
+      </div>
     </div>
-</div>
-    </div>
-</section>
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Let's Connect</h2>
-            <p class="contact-subtitle">
-                I'm always interested in hearing about new opportunities and collaborations. Feel free to reach out!
-            </p>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <h3>Email</h3>
-                        <a href="mailto:parthdabhi207@gmail.com" class="contact-link">parthdabhi207@gmail.com</a>
-                    </div>
-                    <div class="contact-item">
-                        <h3>Phone</h3>
-                        <a href="tel:+49 15563197003" class="contact-link">+49 15563197003</a>
-                    </div>
-                    <div class="contact-item">
-                        <h3>Location</h3>
-                        <p class="contact-text">Nuremberg, Germany</p>
-                    </div>
-                </div>
-                <div class="contact-social">
-                    <a href="https://linkedin.com/in/parthrajsinhdabhi" class="social-link" title="LinkedIn">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                    </a>
-                    <a href="https://github.com/Parthrajsinh-Dabhi" class="social-link" title="GitHub">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                        </svg>
-                    </a>
-                </div>
+  </section>
+
+  <!-- ============================== FEATURED WORK ============================== -->
+  <section id="work">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Selected work</span>
+        <h2 class="section-title">Projects with <span class="grad-text">measured</span> results</h2>
+        <p class="section-sub">Each project comes with its numbers and the conditions they were measured under. Code and READMEs are on my GitHub.</p>
+      </div>
+
+      <div class="filters reveal" role="tablist" aria-label="Filter projects">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="ai">AI / ML</button>
+        <button class="filter" data-filter="data">Data &amp; BI</button>
+        <button class="filter" data-filter="software">Software</button>
+        <button class="filter" data-filter="business">Business &amp; Startup</button>
+      </div>
+
+      <!-- ctxv0 -->
+      <article class="card project reveal" data-cats="ai software business" style="--c:var(--ai)" id="ctxv0">
+        <div class="project-visual">
+          <div class="ctx-diagram">
+            <svg viewBox="0 0 540 440" role="img" aria-label="Diagram: several AI agents read and write one shared ctxv0 memory, which returns cited answers or abstains on conflict">
+              <defs>
+                <linearGradient id="ctxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+                <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <!-- agents -->
+              <g font-family="JetBrains Mono" font-size="12">
+                <g transform="translate(14,62)"><rect width="104" height="38" rx="19" fill="rgba(167,139,250,.08)" stroke="rgba(167,139,250,.45)"/><text x="52" y="24" text-anchor="middle" fill="#e8eef8">Claude</text></g>
+                <g transform="translate(14,152)"><rect width="104" height="38" rx="19" fill="rgba(34,211,238,.08)" stroke="rgba(34,211,238,.45)"/><text x="52" y="24" text-anchor="middle" fill="#e8eef8">GPT</text></g>
+                <g transform="translate(14,242)"><rect width="104" height="38" rx="19" fill="rgba(96,165,250,.08)" stroke="rgba(96,165,250,.45)"/><text x="52" y="24" text-anchor="middle" fill="#e8eef8">Gemini</text></g>
+                <g transform="translate(14,332)"><rect width="104" height="38" rx="19" fill="rgba(244,114,182,.08)" stroke="rgba(244,114,182,.45)"/><text x="52" y="24" text-anchor="middle" fill="#e8eef8">Cursor</text></g>
+              </g>
+              <g fill="none" stroke-width="1.6">
+                <path class="ctx-flow" d="M118 81 C 160 81, 165 150, 200 170" stroke="#a78bfa"/>
+                <path class="ctx-flow" d="M118 171 C 150 171, 170 190, 200 200" stroke="#22d3ee"/>
+                <path class="ctx-flow" d="M118 261 C 150 261, 170 245, 200 240" stroke="#60a5fa"/>
+                <path class="ctx-flow" d="M118 351 C 160 351, 165 290, 200 270" stroke="#f472b6"/>
+                <path class="ctx-flow" d="M372 180 C 400 180, 405 130, 420 120" stroke="#34d399"/>
+                <path class="ctx-flow" d="M372 220 L 420 220" stroke="#fbbf24"/>
+                <path class="ctx-flow" d="M372 260 C 400 260, 405 310, 420 320" stroke="#94a3b8"/>
+              </g>
+              <!-- core -->
+              <rect x="200" y="84" width="172" height="272" rx="18" fill="#0b1122" stroke="url(#ctxg)" stroke-width="1.5" filter="url(#glow)"/>
+              <rect x="200" y="84" width="172" height="272" rx="18" fill="#0b1122"/>
+              <text x="286" y="114" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="20" fill="url(#ctxg)">ctxv0</text>
+              <text x="286" y="132" text-anchor="middle" class="ctx-small">append-only, dated log</text>
+              <g class="ctx-log" font-family="JetBrains Mono" font-size="10">
+                <g class="ctx-log-row" style="animation-delay:0s"><rect x="214" y="148" width="144" height="34" rx="7" fill="rgba(167,139,250,.08)"/><text x="222" y="162" fill="#cbd5e1">#0412 · write · 11-02</text><text x="222" y="175" fill="#94a3b8">db = Postgres  [msg 412]</text></g>
+                <g class="ctx-log-row" style="animation-delay:1.2s"><rect x="214" y="190" width="144" height="34" rx="7" fill="rgba(34,211,238,.08)"/><text x="222" y="204" fill="#cbd5e1">#0413 · scope: prod</text><text x="222" y="217" fill="#94a3b8">valid 11-02 → now</text></g>
+                <g class="ctx-log-row" style="animation-delay:2.4s"><rect x="214" y="232" width="144" height="34" rx="7" fill="rgba(251,191,36,.08)"/><text x="222" y="246" fill="#cbd5e1">#0419 · conflict</text><text x="222" y="259" fill="#94a3b8">2 live claims → abstain</text></g>
+                <g class="ctx-log-row" style="animation-delay:3.6s"><rect x="214" y="274" width="144" height="34" rx="7" fill="rgba(52,211,153,.08)"/><text x="222" y="288" fill="#cbd5e1">#0420 · delete</text><text x="222" y="301" fill="#94a3b8">removed from disk ✓</text></g>
+              </g>
+              <text x="286" y="338" text-anchor="middle" class="ctx-small">HTTP API + MCP server</text>
+              <!-- outputs -->
+              <g font-family="JetBrains Mono" font-size="11">
+                <g transform="translate(420,100)"><rect width="112" height="40" rx="10" fill="rgba(52,211,153,.08)" stroke="rgba(52,211,153,.45)"/><text x="56" y="17" text-anchor="middle" fill="#e8eef8">answer</text><text x="56" y="31" text-anchor="middle" fill="#94a3b8" font-size="9.5">+ source &amp; date</text></g>
+                <g transform="translate(420,200)"><rect width="112" height="40" rx="10" fill="rgba(251,191,36,.08)" stroke="rgba(251,191,36,.45)"/><text x="56" y="17" text-anchor="middle" fill="#e8eef8">abstain</text><text x="56" y="31" text-anchor="middle" fill="#94a3b8" font-size="9.5">when claims conflict</text></g>
+                <g transform="translate(420,300)"><rect width="112" height="40" rx="10" fill="rgba(148,163,184,.08)" stroke="rgba(148,163,184,.45)"/><text x="56" y="17" text-anchor="middle" fill="#e8eef8">history</text><text x="56" y="31" text-anchor="middle" fill="#94a3b8" font-size="9.5">replay · tamper check</text></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-kicker"><span class="chip"><span class="dot"></span>My startup · ongoing</span><span class="chip">AI infrastructure</span></div>
+          <h3>ctxv0: a memory layer for AI agents</h3>
+          <div class="subtitle">Python · MCP · HTTP API · benchmark engineering</div>
+          <p class="desc">
+            A model-independent memory that sits outside the LLM, so Claude, GPT, Gemini and Cursor can read and write one shared, time-aware state where every fact comes with its evidence.
+            Every message goes into an append-only, dated log, and the current state is derived from that history, so nothing is silently overwritten.
+            The design rule: <em>losing availability is better than silently corrupting state.</em>
+          </p>
+          <div class="metrics">
+            <div class="metric"><b>71.0 / 72.4%</b><span>two runs, vs 61.0% for the full history</span></div>
+            <div class="metric"><b>−92%</b><span>tokens per question: 8,464 vs 103,904</span></div>
+            <div class="metric"><b>35 → 1</b><span>misleading citations out of 35 after verification</span></div>
+            <div class="metric"><b>0 lost</b><span>writes: 120 agents, 6,000 messages, 237 deletions</span></div>
+          </div>
+          <ul class="points">
+            <li>Pipeline: claim extraction → comparison key (scope + subject + property + time + polarity) → validity intervals → conflict handling with abstention → provenance checks</li>
+            <li>One shared dispatch layer under both the HTTP API and the MCP server, so the two can't diverge</li>
+            <li>Deletion removes data from the files on disk, not only from answers, verified byte by byte on Windows and Linux</li>
+            <li>Found and fixed a concurrent-write data-loss bug, plaintext API-key storage and stored prompt injection, each pinned by a regression test</li>
+          </ul>
+          <p class="fineprint">LongMemEval_S, all 500 questions, gpt-4o-mini reader, official grader, in my own harness. Both arms use the same reader. This is not a comparison with other memory systems. External developers are currently testing it hands-on.</p>
+          <div class="project-links">
+            <a href="#contact" class="btn btn-primary btn-sm">Ask me for a demo →</a>
+          </div>
+        </div>
+        <div class="glare"></div>
+      </article>
+
+      <!-- Strompreis-Planer -->
+      <article class="card project flip reveal" data-cats="ai data software business" style="--c:var(--energy)" id="planer">
+        <div class="project-visual">
+          <div class="gallery" data-gallery>
+            <div class="gallery-stage">
+              <img class="gallery-img active" src="assets/img/planer-en.webp" data-tab="Tomorrow (EN)" alt="Power Price Planner, tomorrow's plan for an e-van fleet in English" data-caption="One-sentence answer, saving vs the usual schedule, and guarantee checks (English view)" loading="lazy">
+              <img class="gallery-img" src="assets/img/planer-chp.webp" data-tab="CHP plan" alt="CHP schedule for 8 April 2026" data-caption="CHP on 8 Apr 2026: stops through negative midday prices, +428 € vs heat-led operation" loading="lazy">
+              <img class="gallery-img" src="assets/img/planer-week.webp" data-tab="7-day forecast" alt="7-day price forecast with range" data-caption="Week-ahead forecast: P50 line with a P10–P90 band" loading="lazy">
+              <img class="gallery-img" src="assets/img/planer-savings.webp" data-tab="Savings" alt="Savings back-calculation on a real company load" data-caption="Back-calculation on a real measured company load (KIT data), Sep–Nov 2026" loading="lazy">
+              <img class="gallery-img phone" src="assets/img/planer-phone.webp" data-tab="Mobile" alt="Mobile view of the CHP plan" data-caption="Works on a phone" loading="lazy">
             </div>
-            <div class="cta-section">
-                <a href="mailto:parthdabhi207@gmail.com" class="btn btn-primary btn-large">Send Me an Email</a>
+            <div class="gallery-caption"></div>
+            <div class="gallery-tabs"></div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-kicker"><span class="chip"><span class="dot"></span>Decision engine · 2026</span><span class="chip">Optimisation + ML + full-stack</span></div>
+          <h3>Strompreis-Planer: what to run tomorrow</h3>
+          <div class="subtitle">Python · PuLP/HiGHS · XGBoost · FastAPI · React/TS · pytest</div>
+          <p class="desc">
+            A day-ahead planning tool for the German power market (15-minute prices). For energy managers with flexible loads (mills, cold stores, EV fleets, batteries)
+            and for CHP (BHKW) operators, it says <em>in one sentence</em> what to run tomorrow, what that saves compared with usual operation, and why.
+          </p>
+          <div class="metrics">
+            <div class="metric"><b>93.78 €</b><span>= an independent LP's result, to the cent</span></div>
+            <div class="metric"><b>−31%</b><span>next-day MAE: 25.9 vs 37.5 €/MWh</span></div>
+            <div class="metric"><b>3,825 €</b><span>saved Sep–Nov in a real-data field test</span></div>
+            <div class="metric"><b>&lt; 0.4 s</b><span>solve time per site on real days</span></div>
+          </div>
+          <ul class="points">
+            <li>One mixed-integer model for both roles over 92–100 quarter-hours: buffers, min run/off times, start costs, battery, and the grid capacity charge, so a shift never sets a new annual peak unless it pays</li>
+            <li>CHP side includes KWKG rules (no surcharge at prices ≤ 0, the 3,300-hour yearly cap handled with a fixed-point shadow price), CO₂ under BEHG/ETS, and a heat store with losses</li>
+            <li>XGBoost multi-quantile week-ahead forecast with conformal widening. Range coverage was 71% against an 80% target; I report that as a known weakness</li>
+            <li>Back-calculation over 695 days on 5 sample sites: 1.6–10% energy-cost savings, with no losing month at any site</li>
+            <li>German/English web app with a reason for every quarter-hour, the formula behind every € figure, CSV export and a daily 13:00 e-mail. 611 pytest + 42 Vitest tests</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/Parthrajsinh-Dabhi/Negative-energy-price-calculator-" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View on GitHub →</a>
+            <a href="https://github.com/Parthrajsinh-Dabhi/Negative-energy-price-calculator-/blob/main/reports/field_test_2026-12-01.md" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Field-test report</a>
+          </div>
+        </div>
+        <div class="glare"></div>
+      </article>
+
+      <!-- Energy forecast + Power BI -->
+      <article class="card project reveal" data-cats="data ai" style="--c:var(--data)" id="forecast">
+        <div class="project-visual">
+          <div class="gallery" data-gallery>
+            <div class="gallery-stage">
+              <img class="gallery-img active" src="assets/img/pbi-overview.webp" data-tab="Market overview" alt="Power BI page 1: energy market overview" data-caption="Power BI · Market overview: load, renewables, price and volatility" loading="lazy">
+              <img class="gallery-img" src="assets/img/pbi-forecast.webp" data-tab="Forecast KPIs" alt="Power BI page 3: forecast performance" data-caption="Power BI · Forecast performance: MAE, WMAPE and sMAPE as DAX measures" loading="lazy">
+              <img class="gallery-img" src="assets/img/pbi-spikes.webp" data-tab="Spike detection" alt="Power BI page 4: spike detection" data-caption="Power BI · Spike detection: 244 spikes, clustered between 17:00 and 21:00" loading="lazy">
+              <img class="gallery-img" src="assets/img/pbi-risk.webp" data-tab="Risk signals" alt="Power BI page 5: risk intelligence" data-caption="Power BI · Risk &amp; trading signals" loading="lazy">
+              <img class="gallery-img" src="assets/img/shap.webp" data-tab="SHAP" alt="SHAP summary plot" data-caption="SHAP: price_lag_1 and residual load drive the model" loading="lazy">
+              <img class="gallery-img" src="assets/img/actual-vs-pred.webp" data-tab="Actual vs predicted" alt="Actual vs predicted prices" data-caption="Actual vs predicted on the walk-forward test set" loading="lazy">
             </div>
+            <div class="gallery-caption"></div>
+            <div class="gallery-tabs"></div>
+          </div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Parthrajsinh Dabhi. Crafted with care.</p>
+        <div class="project-body">
+          <div class="project-kicker"><span class="chip"><span class="dot"></span>ML + BI</span><span class="chip">SMARD data</span></div>
+          <h3>German Energy Price Forecast &amp; Power BI Dashboard</h3>
+          <div class="subtitle">Python · XGBoost · SHAP · scikit-learn · Power BI · DAX</div>
+          <p class="desc">
+            An end-to-end forecasting project on 10,182 hourly rows of real SMARD data (Jan 2025 – Feb 2026). I took it from linear regression to a leak-free XGBoost model with walk-forward validation,
+            then built a five-page Power BI dashboard that turns the forecast into operational and trading signals.
+          </p>
+          <div class="metrics">
+            <div class="metric"><b>6.50</b><span>MAE €/MWh vs 6.99 for the naive baseline</span></div>
+            <div class="metric"><b>0.918</b><span>R² (naive baseline: 0.887)</span></div>
+            <div class="metric"><b>244</b><span>price spikes detected (2.41%)</span></div>
+            <div class="metric"><b>573</b><span>negative-price hours in 2025</span></div>
+          </div>
+          <ul class="points">
+            <li>Features: lags t-1/t-24/t-168, leak-free rolling means, residual load, renewable share, spike flag, cyclical time encoding</li>
+            <li>An honest takeaway: prices are strongly autocorrelated, so the naive baseline is already strong and ML adds a smaller, real improvement on top</li>
+            <li>Dashboard pages: market overview, price drivers, forecast performance, spike detection, risk &amp; trading signals</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/Parthrajsinh-Dabhi/German-Energy-Forecast/blob/main/Notebooks/analysis.ipynb" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Notebook →</a>
+            <a href="https://github.com/Parthrajsinh-Dabhi/German-Energy-Forecast" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Repository</a>
+            <a href="#explore" class="btn btn-ghost btn-sm">Explore the data in 3D ↓</a>
+          </div>
         </div>
-    </footer>
+        <div class="glare"></div>
+      </article>
 
-    <button class="scroll-to-top" id="scrollToTopBtn">↑</button>
+      <!-- Aurelia Propel -->
+      <article class="card project flip reveal" data-cats="data business" style="--c:var(--biz)" id="aurelia">
+        <div class="project-visual">
+          <div class="pipeline" id="pipeline">
+            <div class="pipe-step"><span class="n">01</span><div><b>Ingest</b><small>multilingual CSVs, mixed delimiters, Portuguese files</small></div><span class="val">19</span></div>
+            <div class="pipe-step"><span class="n">02</span><div><b>Entity resolution</b><small>no shared join key → canonical organisations</small></div><span class="val">29</span></div>
+            <div class="pipe-step"><span class="n">03</span><div><b>Metric mapping</b><small>timeline · support needs · qualitative data</small></div><span class="val">3.5 yrs</span></div>
+            <div class="pipe-step"><span class="n">04</span><div><b>IRIS+ &amp; SDG tagging</b><small>impact frameworks investors use</small></div><span class="val">✓</span></div>
+            <div class="pipe-step"><span class="n">05</span><div><b>Rule-based narratives</b><small>no LLM: 45 financial drivers, 29 social drivers</small></div><span class="val">62</span></div>
+            <div class="pipe-step"><span class="n">06</span><div><b>Streamlit dashboard</b><small>Overview · Deep-dive · Cross-portfolio · Show your work</small></div><span class="val">4 views</span></div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-kicker"><span class="chip"><span class="dot"></span>Hackathon · ZOLLHOF</span><span class="chip">Social impact</span></div>
+          <h3>Aurelia Propel: portfolio intelligence</h3>
+          <div class="subtitle">Claude Impact Lab Hackathon · team of 4 · Python · Streamlit</div>
+          <p class="desc">
+            A portfolio-intelligence dashboard for about 62 social enterprises. The challenge and data came from Yunus Social Innovation, and the event was hosted by ZOLLHOF as part of Anthropic's Claude Community program.
+            The hard part was the data: 19 CSVs in several languages with no shared key between them.
+          </p>
+          <ul class="points">
+            <li>Resolved messy organisation names into 29 canonical entities, then mapped metrics, timelines and support needs</li>
+            <li>Narratives are generated by rules rather than an LLM, so every sentence can be traced back to a number</li>
+            <li>After the event I rebuilt it on my own into a fuller app: portfolio health for all 62 companies, a company deep-dive, a cross-portfolio view and a "Show your work" page that makes the pipeline transparent</li>
+          </ul>
+          <div class="project-links">
+            <a href="#contact" class="btn btn-ghost btn-sm">Walkthrough on request</a>
+          </div>
+        </div>
+        <div class="glare"></div>
+      </article>
 
-    <script>
-        // ============================================================================
-        // MOBILE MENU TOGGLE
-        // ============================================================================
+      <!-- Legacy Fix -->
+      <article class="card project reveal" data-cats="software ai" style="--c:var(--soft)" id="legacy">
+        <div class="project-visual">
+          <div class="terminal">
+            <div class="terminal-bar"><i></i><i></i><i></i><span>proov-km-waechter-fix — verify.py</span></div>
+            <pre id="term"><span class="t-d">$</span> pytest -q
+<span class="t-r">FAILED</span> test_wear_percent  <span class="t-d"># 14900 // 15000 → 0</span>
+<span class="t-d">… root cause: integer division in km_wachter.py</span>
+<span class="t-d">$</span> git diff --stat
+ km_wachter.py | <span class="t-g">2 +-</span>   analyze.py | <span class="t-g">48 +++</span>
+<span class="t-d">$</span> pytest -q
+<span class="t-g">4 passed</span>
+<span class="t-d">$</span> python verify.py
+<span class="t-g">✓ 11/11 checks passed</span>
+<span class="t-c">score: 92/100 · IBM SkillsBuild + Proov certificate</span>
+<span class="t-y">insight:</span> km_since_service, not age, separates
+         breakdowns (81% vs 33% above 10,000 km)</pre>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-kicker"><span class="chip"><span class="dot"></span>IBM "Bobathon" · Proov</span><span class="chip">Legacy code</span></div>
+          <h3>The Legacy Fix: KM-Wächter</h3>
+          <div class="subtitle">Python · debugging · AI-assisted development with IBM Bob</div>
+          <p class="desc">
+            A Proov challenge powered by IBM: repair and modernise a fleet-maintenance service with hidden bugs, using an AI coding agent while auditing its work.
+            I fixed the integer-division bug, completed the risk analysis, and wrote up what the agent got wrong.
+          </p>
+          <ul class="points">
+            <li>Found that car age is a red herring (mean 5.88 vs 5.89 years). Kilometres since the last service separates breakdowns from healthy cars</li>
+            <li>Replaced an unneeded pandas dependency with the standard library and verified the constants that must not change</li>
+            <li>Scored 92/100 and received an IBM SkillsBuild certificate plus a verified Proov certificate</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/Parthrajsinh-Dabhi/proov-km-waechter-fix" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View on GitHub →</a>
+            <a href="https://github.com/Parthrajsinh-Dabhi/proov-km-waechter-fix/blob/main/NOTES.md" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Read my audit notes</a>
+          </div>
+        </div>
+        <div class="glare"></div>
+      </article>
 
-        const hamburger = document.querySelector('.hamburger');
-        const navMenu = document.querySelector('.nav-menu');
-        const navLinks = document.querySelectorAll('.nav-link');
+      <!-- Earlier builds -->
+      <div class="section-head reveal" style="margin-top:5rem;margin-bottom:2rem">
+        <span class="eyebrow">Earlier full-stack builds</span>
+        <h3 style="font-size:clamp(1.5rem,3vw,2.1rem);margin-top:.7rem">Where I learned to ship</h3>
+      </div>
+      <div class="builds">
+        <article class="card build tilt reveal">
+          <div class="build-top"><span class="build-emoji">🎂</span>
+            <a class="icon-link" href="https://github.com/Parthrajsinh-Dabhi/Bakery_Main" target="_blank" rel="noopener" aria-label="Bakery platform on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+          <h4>Bakery Platform</h4>
+          <div class="stack-line">MERN · Stripe · Cloudinary · JWT</div>
+          <p>A storefront with cart, checkout and baking-course sign-ups, plus a separate admin app with dashboard, inventory, orders, coupons, reviews, reports, audit logs and co-admin roles. Includes PDF invoices and e-mail notifications.</p>
+          <div class="tags"><span class="tag">React 19</span><span class="tag">Vite</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Chart.js</span></div>
+          <div class="glare"></div>
+        </article>
+        <article class="card build tilt reveal reveal-d1">
+          <div class="build-top"><span class="build-emoji">💬</span>
+            <a class="icon-link" href="https://github.com/Parthrajsinh-Dabhi/Buyer_Talk_Main" target="_blank" rel="noopener" aria-label="Buyer Talk on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+          <h4>Buyer Talk</h4>
+          <div class="stack-line">React · Node.js · Socket.IO · MongoDB</div>
+          <p>A buyer–seller platform with real-time chat over WebSockets, order placement and tracking, feedback management and three roles (admin, buyer, consumer) behind JWT authentication.</p>
+          <div class="tags"><span class="tag">Socket.IO</span><span class="tag">Express</span><span class="tag">Mongoose</span><span class="tag">bcrypt</span></div>
+          <div class="glare"></div>
+        </article>
+        <article class="card build tilt reveal reveal-d2">
+          <div class="build-top"><span class="build-emoji">🏠</span>
+            <a class="icon-link" href="https://github.com/Parthrajsinh-Dabhi/Shreeji_Main" target="_blank" rel="noopener" aria-label="Shreeji Housing on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+          <h4>Shreeji Housing</h4>
+          <div class="stack-line">React · Vite · Vercel</div>
+          <p>A real-estate web app for a company with 25+ years in business. Visitors can explore properties, investor information, testimonials and FAQs, and there's a login dashboard. Deployed on Vercel with caching rules.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">React Router</span><span class="tag">Vercel</span></div>
+          <div class="glare"></div>
+        </article>
+      </div>
+      <div class="card playground reveal">
+        <h4>JavaScript playground<small>Early practice in DOM logic and algorithms</small></h4>
+        <a href="https://github.com/Parthrajsinh-Dabhi/Tic-Tac-Toe-Game-using-js" target="_blank" rel="noopener">⭕ Tic-Tac-Toe</a>
+        <a href="https://github.com/Parthrajsinh-Dabhi/Peg-Solitaire-game-using-JS" target="_blank" rel="noopener">🟣 Peg Solitaire</a>
+        <a href="https://github.com/Parthrajsinh-Dabhi/Dynamic-JS-Loops" target="_blank" rel="noopener">🔁 26 loop patterns</a>
+        <a href="https://github.com/Parthrajsinh-Dabhi/Dynamic-Forms-using-array-and-object-JS" target="_blank" rel="noopener">📝 Dynamic forms</a>
+      </div>
+    </div>
+  </section>
 
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
+  <!-- ============================== 3D DATA LANDSCAPE ============================== -->
+  <section id="explore" class="explore">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Interactive · real data</span>
+        <h2 class="section-title">A year of German power prices, <span class="grad-text">in 3D</span></h2>
+        <p class="section-sub">
+          Each point is one hour of the day-ahead price (SMARD), the same data behind my forecasting project. Days run left to right and hours of the day run front to back.
+          The valleys that dip below the glass plane are negative prices, mostly sunny middays.
+          Drag to rotate and hover to read a value.
+        </p>
+      </div>
+      <div class="landscape-shell reveal">
+        <canvas id="landscape" aria-label="3D surface of hourly German day-ahead electricity prices"></canvas>
+        <div class="ls-labels" id="ls-labels" aria-hidden="true"></div>
+        <div class="ls-hud">
+          <div class="ls-views" role="group" aria-label="Camera view">
+            <button class="active" data-view="orbit">3D</button>
+            <button data-view="top">Heatmap</button>
+            <button data-view="side">Price profile</button>
+          </div>
+          <div class="ls-legend">
+            <div>Price vs period average (<span id="ls-mean">–</span> €/MWh)</div>
+            <div class="bar" style="background:linear-gradient(90deg,#1d4ed8,#60a5fa,#4b5563,#f87171,#dc2626)"></div>
+            <div class="ends"><span>cheaper</span><span>average</span><span>pricier</span></div>
+          </div>
+        </div>
+        <div class="ls-tooltip" id="ls-tooltip"></div>
+        <div class="ls-hint" id="ls-hint">drag to rotate · hover for values</div>
+        <div class="ls-fallback" id="ls-fallback">The 3D view needs WebGL. The facts below are calculated from the same data.</div>
+      </div>
+      <div class="ls-facts">
+        <div class="ls-fact reveal"><b id="f-neg">–</b><span>hours with negative prices in this window</span></div>
+        <div class="ls-fact reveal reveal-d1"><b id="f-noon">–</b><span>of those fall between 10:00 and 16:00 (solar)</span></div>
+        <div class="ls-fact reveal reveal-d2"><b id="f-min">–</b><span id="f-min-l">lowest hourly price</span></div>
+        <div class="ls-fact reveal reveal-d3"><b id="f-max">–</b><span id="f-max-l">highest hourly price</span></div>
+      </div>
+      <p class="ls-note">Source: Bundesnetzagentur | SMARD.de (CC BY 4.0), hourly DE-LU day-ahead prices, 1 Jan 2025 – 28 Feb 2026, as used in <a href="https://github.com/Parthrajsinh-Dabhi/German-Energy-Forecast" target="_blank" rel="noopener" style="text-decoration:underline">German-Energy-Forecast</a>. One missing daylight-saving hour is interpolated. Rendered with Three.js.</p>
+    </div>
+  </section>
 
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
-        });
+  <!-- ============================== EXPERIENCE ============================== -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Experience &amp; education</span>
+        <h2 class="section-title">A year of <span class="grad-text">real teams</span>, now an MSc</h2>
+        <p class="section-sub">Three software roles in Ahmedabad before moving to Germany for my Master's at FAU.</p>
+      </div>
+      <div class="timeline">
+        <article class="card tl-item reveal" style="--c:var(--soft)">
+          <div class="tl-head"><h4>Software Developer <span>· InventiveIQ, Ahmedabad</span></h4><span class="tl-date">06.2024 – 10.2024</span></div>
+          <ul>
+            <li>Built features in Node.js and Angular that improved system stability and cut long-term maintenance effort by about 30%</li>
+            <li>Automated deployments with custom scripts and Git pipelines, shortening release cycles by 20%</li>
+            <li>Built interactive dashboards and real-time data visualisations for management decisions</li>
+            <li>Optimised the database schema and SQL queries for faster responses and consistent data</li>
+          </ul>
+        </article>
+        <article class="card tl-item reveal" style="--c:var(--ai)">
+          <div class="tl-head"><h4>Software Developer Intern <span>· Phoenix Digital Solutions, Ahmedabad</span></h4><span class="tl-date">01.2024 – 05.2024</span></div>
+          <ul>
+            <li>Built reusable React components and REST API integrations that made the app 25% more responsive</li>
+            <li>Cut frontend defects by 25% through debugging, testing and peer code reviews</li>
+            <li>Wrote documentation and modular code that sped up onboarding of new developers</li>
+          </ul>
+        </article>
+        <article class="card tl-item reveal" style="--c:var(--pink)">
+          <div class="tl-head"><h4>Web Developer Intern <span>· Qspiders, Ahmedabad</span></h4><span class="tl-date">07.2023 – 08.2023</span></div>
+          <ul>
+            <li>Built responsive web apps in HTML, CSS and JavaScript with SQL-backed functions</li>
+            <li>Wrote and ran manual test cases, plus technical and handover documentation</li>
+          </ul>
+        </article>
+      </div>
 
-        // ============================================================================
-        // SMOOTH SCROLL BEHAVIOR
-        // ============================================================================
+      <div class="edu-grid">
+        <article class="card edu tilt reveal">
+          <span class="tl-date" style="color:var(--ai)">10.2024 – present</span>
+          <h4>MSc International Information Systems</h4>
+          <div class="where">Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)</div>
+          <div class="research"><b>Seminar paper · rated 8/10</b>“The Productivity Paradox of AI: Structural Blindness to GitHub Copilot's Net Productivity Effect in German Mittelstand ISVs”. It argues that BDSG §26 and BetrVG §87 (1) Nr. 6 stop firms from measuring the net effect. Presented at the FAU WI1 seminar.</div>
+          <ul>
+            <li>Managing Intercultural Relations: a critique of Hofstede, plus a group case on Chinese M&amp;A in Germany (Waldrich Coburg)</li>
+            <li>Qualitative coding in QDAcity with a fixed 17-code scheme (course with Prof. Dirk Riehle)</li>
+          </ul>
+          <div class="glare"></div>
+        </article>
+        <article class="card edu tilt reveal reveal-d1">
+          <span class="tl-date" style="color:var(--data)">07.2020 – 08.2024</span>
+          <h4>BE Computer Engineering</h4>
+          <div class="where">Sal Institute of Technology and Engineering Research, India · grade 1.9</div>
+          <ul>
+            <li>Foundations in algorithms, databases, networks and software engineering</li>
+            <li>Built the full-stack projects above alongside my studies and internships</li>
+          </ul>
+          <div class="research" style="background:rgba(34,211,238,.06);border-color:rgba(34,211,238,.22)"><b style="color:var(--data)">Certifications</b>IBM SkillsBuild (Legacy Fix) · Proov verified (92/100) · Cybersecurity for Everyone (Coursera) · Python Libraries for Data Science · Data Science with Python · Introduction to Cybersecurity</div>
+          <div class="glare"></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const href = this.getAttribute('href');
-                if (href !== '#') {
-                    e.preventDefault();
-                    const target = document.querySelector(href);
-                    if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                }
-            });
-        });
+  <!-- ============================== SKILLS ============================== -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Toolbox</span>
+        <h2 class="section-title">Skills I have <span class="grad-text">used in projects</span></h2>
+        <p class="section-sub">Each skill here appears in at least one project or job above. Dashed tags are still in progress.</p>
+      </div>
+      <div class="skills-layout">
+        <div class="sphere-wrap reveal" id="sphere" aria-hidden="true"><div class="sphere-hint">drag to spin</div></div>
+        <div class="skill-groups">
+          <div class="card skill-group reveal" style="--c:var(--data)"><h4>Data &amp; BI</h4><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">DAX</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">Power BI Service</span><span class="tag">Streamlit</span><span class="tag">ECharts</span><span class="tag tag wip">dbt</span></div></div>
+          <div class="card skill-group reveal reveal-d1" style="--c:var(--ai)"><h4>ML &amp; Forecasting</h4><div class="tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost (quantile)</span><span class="tag">SHAP</span><span class="tag">walk-forward CV</span><span class="tag">isotonic &amp; conformal calibration</span><span class="tag">backtesting</span><span class="tag">bootstrap CIs</span></div></div>
+          <div class="card skill-group reveal" style="--c:var(--pink)"><h4>AI &amp; Agents</h4><div class="tags"><span class="tag">LLM memory</span><span class="tag">BM25 &amp; embeddings</span><span class="tag">MCP servers</span><span class="tag">prompt-injection defence</span><span class="tag">LongMemEval · LoCoMo · BEAM</span><span class="tag">OpenAI API</span><span class="tag">Claude</span></div></div>
+          <div class="card skill-group reveal reveal-d1" style="--c:var(--energy)"><h4>Optimisation &amp; Energy</h4><div class="tags"><span class="tag">MILP (PuLP, HiGHS)</span><span class="tag">SciPy linprog</span><span class="tag">EPEX day-ahead</span><span class="tag">ENTSO-E · SMARD</span><span class="tag">KWKG</span><span class="tag">BEHG / EU ETS</span><span class="tag">Leistungspreis</span></div></div>
+          <div class="card skill-group reveal" style="--c:var(--soft)"><h4>Web &amp; Backend</h4><div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Tailwind</span><span class="tag">FastAPI</span><span class="tag">pydantic</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Angular</span><span class="tag">REST</span><span class="tag">WebSockets</span><span class="tag">Java</span></div></div>
+          <div class="card skill-group reveal reveal-d1" style="--c:var(--biz)"><h4>Data stores &amp; Cloud</h4><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">AWS (EC2, S3)</span><span class="tag">Azure fundamentals</span><span class="tag wip">Docker</span></div></div>
+          <div class="card skill-group wide reveal" style="--c:#94a3b8"><h4>Engineering practice</h4><div class="tags"><span class="tag">pytest</span><span class="tag">Vitest</span><span class="tag">Jest · Mocha</span><span class="tag">Playwright</span><span class="tag">concurrency &amp; file locking</span><span class="tag">secure API design</span><span class="tag">Git · GitHub · GitLab</span><span class="tag">CI/CD</span><span class="tag">Jira</span><span class="tag">Agile / Scrum</span><span class="tag">German/English i18n</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        // ============================================================================
-        // NAVBAR BACKGROUND ON SCROLL
-        // ============================================================================
+  <!-- ============================== LEADERSHIP ============================== -->
+  <section id="leadership">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Beyond code</span>
+        <h2 class="section-title">Founder, community builder, <span class="grad-text">ambassador</span></h2>
+        <p class="section-sub">I like starting things, whether that's a product, a community or a connection between people.</p>
+      </div>
+      <div class="lead-grid">
+        <article class="card lead big tilt reveal" style="--c:var(--pink)">
+          <span class="role">Co-founder · since Aug</span>
+          <h4>Rangtaali: Garba community in Germany</h4>
+          <p>I started it with a small group of friends, aiming to build the largest Garba community in Germany. I teach the paid workshops myself (paid as a share of ticket sales), starting with Berlin on 5 September. We work with a photographer and collect feedback from attendees after each event.</p>
+          <div class="big-stats">
+            <div><b>41k</b><span>views · first choreography</span></div>
+            <div><b>2k</b><span>likes</span></div>
+            <div><b>17k</b><span>views · second reel</span></div>
+          </div>
+          <div class="cities">
+            <span class="chip live"><span class="dot"></span>Berlin</span><span class="chip live"><span class="dot"></span>Frankfurt</span><span class="chip live"><span class="dot"></span>Darmstadt</span>
+            <span class="chip">Ingolstadt · in talks</span><span class="chip">Munich · in talks</span>
+          </div>
+          <div class="glare"></div>
+        </article>
+        <article class="card lead mid tilt reveal reveal-d1" style="--c:var(--ai)">
+          <span class="role">Founder · ongoing</span>
+          <h4>ctxv0</h4>
+          <p>I'm building the memory layer for AI agents described above as a startup: product, benchmarks, security work and getting it in front of external developers who now test it hands-on.</p>
+          <span class="role" style="color:var(--energy)">Entrepreneurship programs</span>
+          <p style="margin-top:.4rem"><b style="color:var(--text)">EIH Mittelfranken Batch #03:</b> passed Levels 1 and 2 and reached the interview round.</p>
+          <div class="glare"></div>
+        </article>
+        <article class="card lead third tilt reveal" style="--c:var(--biz)">
+          <span class="role">Campus Ambassador · FAU</span>
+          <h4>Proov</h4>
+          <p>Proov is a platform where companies give real projects to students. I connect it with my network (EIH, ZOLLHOF, FAU professors), promote it at events, and gave the founders product feedback on outcome tracking, company trust barriers and what the certificate signals to employers.</p>
+          <div class="glare"></div>
+        </article>
+        <article class="card lead third tilt reveal reveal-d1" style="--c:var(--data)">
+          <span class="role">Ecosystem</span>
+          <h4>Events &amp; hackathons</h4>
+          <div class="events">
+            <span class="chip">Claude Impact Lab · ZOLLHOF</span><span class="chip">Claude Build Night</span><span class="chip">Siemens Energy “Unlock Digital”</span>
+            <span class="chip">Frankens Startup-Kärwa</span><span class="chip">START Nuremberg Innovation Festival</span><span class="chip">IBM Bobathon</span>
+          </div>
+          <div class="glare"></div>
+        </article>
+        <article class="card lead third tilt reveal reveal-d2" style="--c:var(--energy)">
+          <span class="role">Languages</span>
+          <h4>Four languages</h4>
+          <div class="langs">
+            <div class="lang-row"><span>Gujarati</span><div class="meter"><i data-w="100"></i></div><span class="lvl">native</span></div>
+            <div class="lang-row"><span>Hindi</span><div class="meter"><i data-w="95"></i></div><span class="lvl">C2</span></div>
+            <div class="lang-row"><span>English</span><div class="meter"><i data-w="82"></i></div><span class="lvl">C1</span></div>
+            <div class="lang-row"><span>German</span><div class="meter"><i data-w="35"></i></div><span class="lvl">A2 ↑</span></div>
+          </div>
+          <div class="glare"></div>
+        </article>
+        <article class="card lead big tilt reveal" style="--c:var(--soft)" >
+          <span class="role">Off the keyboard</span>
+          <h4>What keeps me curious</h4>
+          <p>Robotics and humanoids (currently exploring ROS2 and sensor fusion: an EKF with robot_localization in Gazebo), AI/AGI research and Y Combinator talks. When I'm not at a screen: calisthenics, guitar and Garba.</p>
+          <div class="interests">
+            <span class="chip">🤖 ROS2 · sensor fusion</span><span class="chip">🧠 AI / AGI research</span><span class="chip">🚀 YC content</span>
+            <span class="chip">💪 Calisthenics</span><span class="chip">🎸 Guitar</span><span class="chip">💃 Garba</span>
+          </div>
+          <div class="glare"></div>
+        </article>
+        <article class="card lead mid tilt reveal reveal-d1" style="--c:var(--energy)">
+          <span class="role">Why work with me</span>
+          <h4>How I work</h4>
+          <div class="certs">
+            <div class="cert"><span class="ico">①</span><div>Measure against a baseline first<small>Every result above is compared with a naive or usual alternative</small></div></div>
+            <div class="cert"><span class="ico">②</span><div>Report the weak spots<small>For example, forecast range coverage of 71% against an 80% target</small></div></div>
+            <div class="cert"><span class="ico">③</span><div>Talk to the users<small>Outreach to CHP operators and energy managers shaped what I built</small></div></div>
+          </div>
+          <div class="glare"></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        const navbar = document.querySelector('.navbar');
+  <!-- ============================== CONTACT ============================== -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-card reveal">
+        <span class="eyebrow" style="justify-content:center">Let's build something</span>
+        <h2>Looking for a <span class="grad-text">Werkstudent</span>?</h2>
+        <p>I'm open to working-student and internship roles in data &amp; BI, business analysis, software engineering, AI/ML and startup teams. I can do 10–20 hours a week, in Bavaria or remotely. Thesis-adjacent projects are welcome too.</p>
+        <div class="contact-actions">
+          <a href="mailto:parthdabhi207@gmail.com" class="btn btn-primary magnetic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 7 10-7"/></svg>Email me</a>
+          <button class="btn btn-ghost magnetic" id="copy-email" data-email="parthdabhi207@gmail.com">Copy email</button>
+          <a href="https://linkedin.com/in/parthrajsinhdabhi" target="_blank" rel="noopener" class="btn btn-ghost magnetic">LinkedIn</a>
+        </div>
+        <div class="contact-list">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 7 10-7"/></svg><a href="mailto:parthdabhi207@gmail.com">parthdabhi207@gmail.com</a></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><a href="tel:+4915563197003">+49 155 63197003</a></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7.6 7-12a7 7 0 1 0-14 0c0 4.4 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Nuremberg, Germany</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><a href="https://github.com/Parthrajsinh-Dabhi" target="_blank" rel="noopener">github.com/Parthrajsinh-Dabhi</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
 
-        window.addEventListener('scroll', () => {
-            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+  <footer>
+    <div class="container">
+      <span>© 2026 Parthrajsinh Dabhi · Nuremberg</span>
+      <span>Hand-built with HTML, CSS, JavaScript &amp; Three.js. Numbers link back to their repos.</span>
+    </div>
+  </footer>
 
-            if (scrollTop > 100) {
-                navbar.style.background = 'rgba(15, 20, 25, 0.95)';
-                navbar.style.boxShadow = '0 2px 10px rgba(0, 217, 255, 0.1)';
-            } else {
-                navbar.style.background = 'rgba(15, 20, 25, 0.8)';
-                navbar.style.boxShadow = 'none';
-            }
-        });
+  <figure class="lightbox" id="lightbox" aria-hidden="true"><img alt=""><figcaption></figcaption></figure>
+  <div class="copy-toast" id="toast">Email copied ✓</div>
 
-        // ============================================================================
-        // INTERSECTION OBSERVER FOR SCROLL ANIMATIONS
-        // ============================================================================
-
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animation = 'fadeIn 0.6s ease-out forwards';
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.project-card, .skill-category, .stat-card').forEach(el => {
-            el.style.opacity = '0';
-            observer.observe(el);
-        });
-
-        // ============================================================================
-        // ACTIVE NAV LINK HIGHLIGHTING
-        // ============================================================================
-
-        const sections = document.querySelectorAll('section[id]');
-        const navItems = document.querySelectorAll('.nav-link');
-
-        const updateActiveNav = () => {
-            let current = '';
-            
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                
-                if (pageYOffset >= sectionTop - 200) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navItems.forEach(item => {
-                item.style.color = 'var(--color-text-secondary)';
-                if (item.getAttribute('href').slice(1) === current) {
-                    item.style.color = 'var(--color-accent-cyan)';
-                }
-            });
-        };
-
-        window.addEventListener('scroll', updateActiveNav);
-
-        // ============================================================================
-        // SCROLL TO TOP BUTTON
-        // ============================================================================
-
-        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
-
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                scrollToTopBtn.classList.add('show');
-            } else {
-                scrollToTopBtn.classList.remove('show');
-            }
-        });
-
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-
-        console.log('Portfolio loaded successfully!');
-    </script>
+  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/scenes.js"></script>
 </body>
 </html>
